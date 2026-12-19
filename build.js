@@ -1,0 +1,16 @@
+const fs=require('fs'),path=require('path'),vm=require('vm');
+const dir=__dirname,read=n=>fs.readFileSync(path.join(dir,n),'utf8');
+let html=read('index.html').replace('<link rel="stylesheet" href="style.css">','<style>'+read('style.css').replace("url('moraine-web.jpg')","url('data:image/jpeg;base64,"+fs.readFileSync(path.join(dir,'moraine-web.jpg')).toString('base64')+"')")+'</style>');
+let contact=JSON.parse(read('contact.json')).email||'';
+if(contact&&!/^[^\s@"]+@[^\s@"]+\.[^\s@"]+$/.test(contact))throw Error('Invalid contact email');
+html=html.replace('<meta name="lingotrail-contact" content="">','<meta name="lingotrail-contact" content="'+contact.replace(/&/g,'&amp;')+'">');
+let files=['taxonomy.js','lexicon.js','dialogues.js','seed.js','art.js','app.js','upgrade.js','features.js','library-refine.js','polish.js','workspace.js'];
+let elements={},ctx={document:{getElementById:id=>elements[id]??={innerHTML:'',value:''},addEventListener(){},querySelector(){return null}},window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}},Date};
+vm.createContext(ctx);
+for(let n of files)vm.runInContext(read(n),ctx,{filename:n});
+html=html.replace('<nav id="navigation" aria-label="主导航"></nav>','<nav id="navigation" aria-label="主导航">'+elements.navigation.innerHTML+'</nav>');
+html=html.replace('>我的学习空间</span>','>'+((elements.spaceName.textContent)||'我的学习空间')+'</span>');
+html=html.replace('<h1>英语情景剧场</h1><p>正在载入学习内容…</p>','<noscript><p class="notice">请用浏览器打开文件并启用 JavaScript，才能使用学习功能。</p></noscript>'+elements.main.innerHTML);
+for(let n of files)html=html.replace('<script src="'+n+'"></script>','<script>\n'+read(n).replace(/<\/script/gi,'<\\/script')+'\n</script>');
+fs.writeFileSync(path.join(dir,'LingoTrail.html'),html);
+console.log('已生成 LingoTrail.html');
