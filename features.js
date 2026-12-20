@@ -119,17 +119,22 @@ $('lookupRun').onclick=()=>{let d=dictionary($('lookupTerm').value);$('lookupMea
 $('lookupResult').innerHTML='<p class="muted">'+(d?'本地词库释义，可结合原句修改。':'本地词库未收录，可以手动填写或稍后补充。')+'</p>';
 }
 function sourceTargetIndex(line,word){
-let term=String(word||'').trim().replace(/[.!?]+$/,'').replace(/[’‘]/g,"'").toLowerCase();
+let term=String(word||'').trim().replace(/[.!?]+$/,'').replace(/[’‘]/g,"'");
+let text=String(line||'').replace(/[’‘]/g,"'");
 if(!term)return null;
-let text=line.replace(/[’‘]/g,"'").toLowerCase(),start=0;
-const wordChar=c=>!!c&&/[a-z0-9_']/i.test(c);
-while(start<=text.length){
-let at=text.indexOf(term,start);if(at<0)return null;
-let left=at===0||!wordChar(text[at-1]),right=at+term.length===text.length||!wordChar(text[at+term.length]);
-if(left&&right)return {at,length:term.length};
-start=at+1
-}
-return null
+const escapePattern=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const find=pattern=>{
+let re=new RegExp("(^|[^a-z0-9_'])("+pattern+")(?=$|[^a-z0-9_'])","i");
+let match=re.exec(text);
+return match?{at:match.index+match[1].length,length:match[2].length}:null
+};
+let exact=find(escapePattern(term).replace(/\s+/g,'\\s+'));
+if(exact)return exact;
+let parts=term.split(/\s+/),possessives=new Set(['my','your','his','her','its','our','their']);
+// Only vary possessives inside a phrase with at least two fixed words.
+if(parts.length<3||parts.filter(p=>!possessives.has(p.toLowerCase())).length<2)return null;
+if(!parts.some(p=>possessives.has(p.toLowerCase())))return null;
+return find(parts.map(p=>possessives.has(p.toLowerCase())?'(?:my|your|his|her|its|our|their)':escapePattern(p)).join('\\s+'))
 }
 targetMarkup=function(line,x){
 function words(t){return t.split(/([A-Za-z]+(?:['’\-][A-Za-z]+)*)/g).map(s=>/^[A-Za-z]/.test(s)?'<button class="lookupWord" data-lookup="'+esc(s)+'">'+esc(s)+'</button>':esc(s)).join('')}

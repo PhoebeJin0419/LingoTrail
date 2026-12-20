@@ -11,6 +11,6 @@ for(let n of files)vm.runInContext(read(n),ctx,{filename:n});
 html=html.replace('<nav id="navigation" aria-label="主导航"></nav>','<nav id="navigation" aria-label="主导航">'+elements.navigation.innerHTML+'</nav>');
 html=html.replace('>我的学习空间</span>','>'+((elements.spaceName.textContent)||'我的学习空间')+'</span>');
 html=html.replace('<h1>英语情景剧场</h1><p>正在载入学习内容…</p>','<noscript><p class="notice">请用浏览器打开文件并启用 JavaScript，才能使用学习功能。</p></noscript>'+elements.main.innerHTML);
-for(let n of files)html=html.replace('<script src="'+n+'"></script>','<script>\n'+read(n).replace(/<\/script/gi,'<\\/script')+'\n</script>');
+for(let n of files)html=html.replace('<script src="'+n+'"></script>',()=>'<script>\n'+read(n).replace(/<\/script/gi,'<\\/script')+'\n</script>');
 fs.writeFileSync(path.join(dir,'LingoTrail.html'),html);
 console.log('已生成 LingoTrail.html');
