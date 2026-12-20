@@ -130,11 +130,11 @@ return match?{at:match.index+match[1].length,length:match[2].length}:null
 };
 let exact=find(escapePattern(term).replace(/\s+/g,'\\s+'));
 if(exact)return exact;
-let parts=term.split(/\s+/),possessives=new Set(['my','your','his','her','its','our','their']);
+let parts=term.split(/\s+/),possessives=new Set(['my','your','his','her','its','our','their',"one's","someone's","somebody's","sb's","sth's","something's"]);
 // Only vary possessives inside a phrase with at least two fixed words.
 if(parts.length<3||parts.filter(p=>!possessives.has(p.toLowerCase())).length<2)return null;
 if(!parts.some(p=>possessives.has(p.toLowerCase())))return null;
-return find(parts.map(p=>possessives.has(p.toLowerCase())?'(?:my|your|his|her|its|our|their)':escapePattern(p)).join('\\s+'))
+return find(parts.map(p=>possessives.has(p.toLowerCase())?'(?:my|your|his|her|its|our|their|one\\x27s|someone\\x27s|somebody\\x27s|sb\\x27s|sth\\x27s|something\\x27s)':escapePattern(p)).join('\\s+'))
 }
 targetMarkup=function(line,x){
 function words(t){return t.split(/([A-Za-z]+(?:['’\-][A-Za-z]+)*)/g).map(s=>/^[A-Za-z]/.test(s)?'<button class="lookupWord" data-lookup="'+esc(s)+'">'+esc(s)+'</button>':esc(s)).join('')}
