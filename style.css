@@ -13,3 +13,13 @@ body{background:var(--paper)}.sidebar{width:244px;background:#fff;color:var(--in
 .spaceIdentity{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;color:var(--forest);font-weight:600}.spaceIdentity .iconButton{padding:5px 9px}.space small{display:block}@media(max-width:850px){.space .spaceIdentity{margin:0}.spaceIdentity #spaceName,.space>small{display:none}.space .iconButton{padding:6px 9px}}
 .libraryTabs{gap:8px}.libraryTabs button{font-weight:600}.compact{margin-top:0}.sortBar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:8px 0 14px;color:var(--muted);font-size:14px}.sortBar select{min-width:125px}.sceneChildren{margin:12px 0}.sceneChildren .chosen{background:var(--lake);color:white}.libraryFilters{border-bottom:1px solid var(--line);margin-bottom:15px}.inlineField .iconButton{flex:none}
 .saveStatus{font-size:12px;color:#357463;margin:0 0 12px}.saveFailed{color:#a43e30}
+
+/* Learner-supplied text */
+.sourceTerm{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0 8px;color:var(--forest)}
+.sourceTerm strong{font-family:Georgia,serif;font-size:23px}
+.sourceTerm span{font-size:15px;color:var(--muted)}
+.sourceLine{display:block;padding:10px 0;border:0}
+.sourceText .englishLine,.sourceTranslation .translation{white-space:pre-wrap;overflow-wrap:anywhere}
+.sourceSpacer{height:12px}
+.sourceTranslation{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}
+.sourceLink{align-self:center}

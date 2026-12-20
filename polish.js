@@ -80,12 +80,15 @@ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.voice=prefer
 }
 explain=function(){
 if(!reading)return;let x=getItem(reading.ids[reading.index]);stopAudio();scenePage();
-let line=selectedLine||x.example||x.word;
-modal('表达解释','<div class="panel"><h3>'+esc(x.word)+'</h3><p>'+esc(x.meaning||'暂无中文含义')+'</p><p class="englishLine">'+esc(line)+'</p><div class="actions"><button type="button" class="secondary" id="sayTerm">'+(/\s/.test(x.word)?'朗读短语':'朗读单词')+'</button><button type="button" class="ghost" id="sayLine">朗读整句</button></div></div>',()=>true,'关闭');
-$('sayTerm').onclick=()=>speakText(x.word);$('sayLine').onclick=()=>speakText(line)
+let line=(selectedLine&&String(x.example||'').includes(selectedLine)?selectedLine:'')||x.example||'';
+modal('表达解释','<div class="panel"><h3>'+esc(x.word)+'</h3><p>'+esc(x.meaning||'暂无中文含义')+'</p>'+
+(line?'<p class="englishLine sourceTranslation">'+esc(line)+'</p>':'')+
+'<div class="actions"><button type="button" class="secondary" id="sayTerm">'+(/\s/.test(x.word)?'朗读短语':'朗读单词')+'</button>'+
+(line?'<button type="button" class="ghost" id="sayLine">朗读原句</button>':'')+'</div></div>',()=>true,'关闭');
+$('sayTerm').onclick=()=>speakText(x.word);if($('sayLine'))$('sayLine').onclick=()=>speakText(line)
 };
 document.addEventListener('click',e=>{
-let h=e.target.closest('.highlight');if(h)selectedLine=h.closest('.dialogueLine')?.querySelector('.englishLine')?.textContent||'';
+let h=e.target.closest('.highlight');if(h)selectedLine=h.closest('.dialogueLine')?.querySelector('.englishLine')?.textContent||'';else if(e.target.closest('[data-trail=explain]'))selectedLine='';
 let b=e.target.closest('[data-polish]');if(!b)return;
 let a=b.dataset.polish,id=b.dataset.id;
 if(a==='delete')deleteExpression(id);

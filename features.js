@@ -16,7 +16,7 @@ function streak(){let dates=new Set(Object.values(db().log).flatMap(r=>(r.histor
 function libraryOpen(tab='folders',folder=''){libraryTab=tab;db().libraryTab=tab;folderFilter=folder;tagFilter='';statusFilter='';libraryQuery='';save();go('groups')}
 home=function(){
 let n=pending('new').length,r=pending('review').length,last=db().tests.at(-1),folders=db().folders;
-$('main').innerHTML=head('今天的英语对话','Your English. Your Trail.',btn('＋ 录入内容','add'))+
+$('main').innerHTML=head('今天的英语原句','Your English. Your Trail.',btn('＋ 录入内容','add'))+
 '<div class="landscape" aria-label="加拿大班夫国家公园梦莲湖"><a class="photoCredit" href="https://commons.wikimedia.org/wiki/File:Moraine_Lake.jpg" target="_blank" rel="noopener">Moraine Lake · Mike Boehmer / CC BY 2.0</a></div>'+
 (db().items.length?'':'<section class="panel"><h2>建立自己的表达库</h2><p class="muted">先录入一个单词或短语，再选择使用场景。你可以随时修改预设场景。</p><button class="secondary" data-action="add">录入第一个表达</button></section>')+
 '<div class="journeyActions">'+trailAction('继续学习',n+' 条等待首次学习','new')+trailAction('今日复习',r+' 条到期或逾期','review')+'</div>'+
@@ -47,18 +47,23 @@ function createFolder(onDone){
 let name=prompt('新收藏夹名称');if(!name?.trim())return;name=name.trim();if(db().folders.some(f=>f.name===name)){alert('已有同名收藏夹。');return}
 let f={id:'f'+uid(),name};db().folders.push(f);save();if(onDone)onDone(f);else libraryOpen('folders')
 }
+function multilineField(label,id,value='',placeholder=''){
+return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><textarea id="'+id+'" rows="4" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea></div>'
+}
 editItem=function(id='',prefill={}){
 let x=getItem(id)||{word:'',meaning:'',example:'',translation:'',categories:[],date:day(),folder:folderFilter||db().folders[0].id};x={...x,...prefill};
 modal(id?'编辑表达':'录入内容',
 field('英文单词或短语','mWord',x.word)+field('中文含义（选填）','mMeaning',x.meaning||'','text',false)+
 '<div class="field"><label for="mFolder">来源收藏夹</label><div class="inlineField"><select id="mFolder">'+folderOptions(x.folder)+'</select><button type="button" class="ghost" id="addFolderInline">＋</button></div></div>'+
-'<details class="fold"><summary>原句、翻译与用途（选填）</summary><div>'+
-field('原句或例句','mExample',x.example||'','text',false)+field('中文翻译','mTranslation',x.translation||'','text',false)+
+multilineField('原句或对话（选填）','mExample',x.example||'','粘贴原句，或按行输入完整对话')+
+multilineField('中文翻译（选填）','mTranslation',x.translation||'','可填写整句或整段对话的中文翻译')+
+'<p class="muted">学习时将展示你输入的原文。没有原句也可以先收藏。</p>'+
+'<details class="fold"><summary>使用场景（选填）</summary><div>'+
 '<div class="field"><label>使用场景</label><details class="fold"><summary id="tagSummary">选择用途 ▾</summary><div><input id="tagSearch" placeholder="搜索用途"><div class="tagChoices">'+db().groups.map(g=>'<div class="tagGroup"><b>'+esc(g.name)+'</b>'+[g,...g.children].map(c=>'<label class="checkline" data-tag-name="'+esc(c.name)+'"><input type="checkbox" name="cat" value="'+esc(c.id)+'" '+(x.categories.includes(c.id)?'checked':'')+'>'+esc(c===g?'整个分类':c.name)+'</label>').join('')+'</div>').join('')+'</div></div></details></div>'+
 '<button type="button" id="suggestTags" class="secondary">本地推荐用途</button><p class="muted" id="suggestNote">有原句时可结合原句推荐，标签可自行调整。</p></div></details>',
 ()=>{let word=$('mWord').value.trim();if(!word)return false;
 let cats=[...document.querySelectorAll('input[name=cat]:checked')].map(c=>c.value);for(let g of db().groups)if(g.children.some(c=>cats.includes(c.id))&&!cats.includes(g.id))cats.push(g.id);
-let known=dictionary(word),seed=SEED.items.find(z=>z.word.toLowerCase()===word.toLowerCase()),example=$('mExample').value.trim()||known?.example||'',translation=$('mTranslation').value.trim()||(! $('mExample').value.trim()&&seed?seed.translation||'':'')||'';
+let known=dictionary(word),example=$('mExample').value.trim(),translation=$('mTranslation').value.trim();
 let v={word,meaning:$('mMeaning').value.trim()||known?.meaning||'',example,translation,folder:$('mFolder').value,categories:cats,date:x.date||day()};
 if(id){let old=getItem(id);if(old.word!==v.word||old.example!==v.example||old.translation!==v.translation)delete old.dialogue;Object.assign(old,v)}else db().items.push({...v,id:'u'+uid()});save();render();return true});
 $('addFolderInline').onclick=()=>createFolder(f=>{$('mFolder').innerHTML=folderOptions(f.id)});
@@ -113,11 +118,24 @@ render();return true},'加入收藏夹');
 $('lookupRun').onclick=()=>{let d=dictionary($('lookupTerm').value);$('lookupMeaning').value=d?.meaning||'';$('lookupResult').innerHTML='<p class="muted">'+(d?'已找到本地释义，可自行修改。':'本地词库未收录，请手动填写含义或先收藏。')+'</p>'};
 $('lookupResult').innerHTML='<p class="muted">'+(d?'本地词库释义，可结合原句修改。':'本地词库未收录，可以手动填写或稍后补充。')+'</p>';
 }
-const originalTargetMarkup=targetMarkup;
+function sourceTargetIndex(line,word){
+let term=String(word||'').trim().replace(/[.!?]+$/,'').replace(/[’‘]/g,"'").toLowerCase();
+if(!term)return null;
+let text=line.replace(/[’‘]/g,"'").toLowerCase(),start=0;
+const wordChar=c=>!!c&&/[a-z0-9_']/i.test(c);
+while(start<=text.length){
+let at=text.indexOf(term,start);if(at<0)return null;
+let left=at===0||!wordChar(text[at-1]),right=at+term.length===text.length||!wordChar(text[at+term.length]);
+if(left&&right)return {at,length:term.length};
+start=at+1
+}
+return null
+}
 targetMarkup=function(line,x){
-let term=x.word.replace(/[.!?]$/,'').replace(/^be /i,'').replace(/^have /i,'').trim(),at=line.toLowerCase().indexOf(term.toLowerCase());
 function words(t){return t.split(/([A-Za-z]+(?:['’\-][A-Za-z]+)*)/g).map(s=>/^[A-Za-z]/.test(s)?'<button class="lookupWord" data-lookup="'+esc(s)+'">'+esc(s)+'</button>':esc(s)).join('')}
-return at<0||!term?words(line):words(line.slice(0,at))+'<button class="highlight" data-trail="explain">'+esc(line.slice(at,at+term.length))+'</button>'+words(line.slice(at+term.length))
+let hit=sourceTargetIndex(line,x.word);
+if(!hit)return words(line);
+return words(line.slice(0,hit.at))+'<button class="highlight" data-trail="explain">'+esc(line.slice(hit.at,hit.at+hit.length))+'</button>'+words(line.slice(hit.at+hit.length))
 };
 const previousScene=scenePage;
 scenePage=function(){previousScene();let tools=$('main').querySelector('.readerTools');if(tools){let b=document.createElement('button');b.className='ghost';b.dataset.feature='phrase';b.textContent='收藏片段';tools.appendChild(b)}};

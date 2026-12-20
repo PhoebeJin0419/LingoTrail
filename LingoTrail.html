@@ -14,9 +14,19 @@ body{background:var(--paper)}.sidebar{width:244px;background:#fff;color:var(--in
 .spaceIdentity{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;color:var(--forest);font-weight:600}.spaceIdentity .iconButton{padding:5px 9px}.space small{display:block}@media(max-width:850px){.space .spaceIdentity{margin:0}.spaceIdentity #spaceName,.space>small{display:none}.space .iconButton{padding:6px 9px}}
 .libraryTabs{gap:8px}.libraryTabs button{font-weight:600}.compact{margin-top:0}.sortBar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:8px 0 14px;color:var(--muted);font-size:14px}.sortBar select{min-width:125px}.sceneChildren{margin:12px 0}.sceneChildren .chosen{background:var(--lake);color:white}.libraryFilters{border-bottom:1px solid var(--line);margin-bottom:15px}.inlineField .iconButton{flex:none}
 .saveStatus{font-size:12px;color:#357463;margin:0 0 12px}.saveFailed{color:#a43e30}
+
+/* Learner-supplied text */
+.sourceTerm{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0 8px;color:var(--forest)}
+.sourceTerm strong{font-family:Georgia,serif;font-size:23px}
+.sourceTerm span{font-size:15px;color:var(--muted)}
+.sourceLine{display:block;padding:10px 0;border:0}
+.sourceText .englishLine,.sourceTranslation .translation{white-space:pre-wrap;overflow-wrap:anywhere}
+.sourceSpacer{height:12px}
+.sourceTranslation{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}
+.sourceLink{align-self:center}
 </style></head>
 <body><div class="shell"><aside class="sidebar"><div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M3 25L14 10l7 9 5-7 11 14M10 25l5-7 5 7M18 37c-5-7 12-7 5-13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>LingoTrail</strong><small>Your English. Your Trail.</small></div></div><nav id="navigation" aria-label="主导航"><button data-go="home" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg>首页</button><button data-go="learn" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8 M8 12h5"/></svg>继续学习</button><button data-go="review" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2 5 M4 6v6h6 M12 7v5l4 2"/></svg>今日复习</button><button data-go="groups" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z M3 6V4h7l2 2h8v3"/></svg>我的表达库</button><button data-go="progress" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5 M4 20h17 M8 16v-4 M13 16V8 M18 16V4"/></svg>学习成长</button><button data-go="settings" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 4 4-1 2 3-3 3 3 3-2 3-4-1-2 4-2-4-4 1-2-3 3-3-3-3 2-3 4 1z"/><circle cx="12" cy="12" r="3"/></svg>设置</button></nav><div class="space"><p id="saveStatus" class="saveStatus" role="status">● 本地学习空间</p><small>个人学习空间</small><div class="spaceIdentity"><span id="spaceName">我的学习空间</span><button id="renameSpace" class="iconButton" title="修改名称" aria-label="修改学习空间名称">✎</button></div></div></aside>
-<main id="main"><noscript><p class="notice">请用浏览器打开文件并启用 JavaScript，才能使用学习功能。</p></noscript><div class="pageHead"><div><h1>今天的英语对话</h1><p class="sub">Your English. Your Trail.</p></div><button class="primary" data-action="add" data-id="">＋ 录入内容</button></div><div class="landscape" aria-label="加拿大班夫国家公园梦莲湖"><a class="photoCredit" href="https://commons.wikimedia.org/wiki/File:Moraine_Lake.jpg" target="_blank" rel="noopener">Moraine Lake · Mike Boehmer / CC BY 2.0</a></div><section class="panel"><h2>建立自己的表达库</h2><p class="muted">先录入一个单词或短语，再选择使用场景。你可以随时修改预设场景。</p><button class="secondary" data-action="add">录入第一个表达</button></section><div class="journeyActions"><button class="journeyAction" data-trail="new"><span><strong>继续学习</strong><small>0 条等待首次学习</small></span><span class="arrow" aria-hidden="true">→</span></button><button class="journeyAction" data-trail="review"><span><strong>今日复习</strong><small>0 条到期或逾期</small></span><span class="arrow" aria-hidden="true">→</span></button></div><div class="sectionHead"><h2>我的学习概览</h2><button class="ghost" data-action="growth" data-id="">学习成长</button></div><div class="metrics overview"><div class="metric"><span>已学习表达</span><b>0</b></div><div class="metric"><span>阅读词汇量粗估</span><b style="font-size:23px">尚未测评</b><button class="textLink" data-feature="test">开始测评</button></div><div class="metric"><span>连续学习</span><b>0 天</b></div></div><div class="sectionHead"><h2>我的收藏夹</h2><button class="ghost" data-action="folderNew" data-id="">＋ 新建收藏夹</button></div><div class="folderList"><button class="folderRow" data-feature="folderOpen" data-id="default"><span><strong>我的收藏夹</strong><small>已学习 0 / 0 条</small></span><span class="progressbar"><i style="width:0%"></i></span><span>→</span></button></div><p class="readerNote">照片来自加拿大班夫国家公园。学习和收藏记录保存在当前浏览器。</p><noscript>请在浏览器中启用 JavaScript。</noscript></main></div>
+<main id="main"><noscript><p class="notice">请用浏览器打开文件并启用 JavaScript，才能使用学习功能。</p></noscript><div class="pageHead"><div><h1>今天的英语原句</h1><p class="sub">Your English. Your Trail.</p></div><button class="primary" data-action="add" data-id="">＋ 录入内容</button></div><div class="landscape" aria-label="加拿大班夫国家公园梦莲湖"><a class="photoCredit" href="https://commons.wikimedia.org/wiki/File:Moraine_Lake.jpg" target="_blank" rel="noopener">Moraine Lake · Mike Boehmer / CC BY 2.0</a></div><section class="panel"><h2>建立自己的表达库</h2><p class="muted">先录入一个单词或短语，再选择使用场景。你可以随时修改预设场景。</p><button class="secondary" data-action="add">录入第一个表达</button></section><div class="journeyActions"><button class="journeyAction" data-trail="new"><span><strong>继续学习</strong><small>0 条等待首次学习</small></span><span class="arrow" aria-hidden="true">→</span></button><button class="journeyAction" data-trail="review"><span><strong>今日复习</strong><small>0 条到期或逾期</small></span><span class="arrow" aria-hidden="true">→</span></button></div><div class="sectionHead"><h2>我的学习概览</h2><button class="ghost" data-action="growth" data-id="">学习成长</button></div><div class="metrics overview"><div class="metric"><span>已学习表达</span><b>0</b></div><div class="metric"><span>阅读词汇量粗估</span><b style="font-size:23px">尚未测评</b><button class="textLink" data-feature="test">开始测评</button></div><div class="metric"><span>连续学习</span><b>0 天</b></div></div><div class="sectionHead"><h2>我的收藏夹</h2><button class="ghost" data-action="folderNew" data-id="">＋ 新建收藏夹</button></div><div class="folderList"><button class="folderRow" data-feature="folderOpen" data-id="default"><span><strong>我的收藏夹</strong><small>已学习 0 / 0 条</small></span><span class="progressbar"><i style="width:0%"></i></span><span>→</span></button></div><p class="readerNote">照片来自加拿大班夫国家公园。学习和收藏记录保存在当前浏览器。</p><noscript>请在浏览器中启用 JavaScript。</noscript></main></div>
 <dialog id="modal"><form id="modalForm"><div class="dialogHead"><h2 id="modalTitle"></h2><button type="button" id="closeModal" class="iconButton" aria-label="关闭">×</button></div><div id="modalBody"></div><div id="modalActions" class="actions"></div></form></dialog>
 <script>
 'use strict';
@@ -60,18 +70,7 @@ const LEXICON=[{"word":"thought","meaning":"想法","rank":167},{"word":"believe
 const BANDS=[1000,2000,4000,6000,8000,10000];
 
 </script><script>
-'use strict';
-// General conversation openings for the public scene guide.
-const SCENES={
-'g-opinion':[['We’ve been talking about this plan.','我们一直在讨论这个计划。'],['What do you think about it?','你怎么看？'],['That’s an interesting point.','这个看法挺有意思。']],
-'g-describe':[['I saw something interesting today.','我今天看到个有意思的东西。'],['What was it like?','它是什么样的？'],['That sounds interesting.','听起来挺有意思。']],
-'g-emotion':[['You seem a little different today.','你今天看起来有点不一样。'],['How are you feeling?','你感觉怎么样？'],['Thanks for telling me.','谢谢你告诉我。']],
-'g-people':[['I met someone new today.','我今天认识了一个新人。'],['What are they like?','这个人怎么样？'],['Tell me more.','再讲讲吧。']],
-'g-life':[['How has your day been?','你今天过得怎么样？'],['Did anything interesting happen?','有什么有意思的事吗？'],['I see.','原来如此。']],
-'g-work':[['How is the project going?','项目进展怎么样？'],['Is there anything we should discuss?','有什么需要讨论的吗？'],['Let’s look at the details.','我们看看具体细节吧。']],
-'g-think':[['I’ve been thinking about our options.','我一直在考虑我们的选择。'],['What have you noticed?','你发现了什么？'],['That’s worth considering.','这值得考虑。']],
-'g-story':[['You mentioned something happened yesterday.','你说昨天发生了点事。'],['What happened next?','接下来怎么样了？'],['I can imagine.','我能想象。']]
-};
+// Learning content is supplied by the learner. No synthetic dialogue templates are used.
 
 </script><script>
 const SEED = {groups:publicGroups(),items:[]};
@@ -260,29 +259,31 @@ $('main').innerHTML=head('今天的英语对话','用自己的节奏，在真实
 '<div class="journeyActions">'+trailAction('继续学习',n+' 条内容等待首次学习','new')+trailAction('今日复习',r+' 条到期或逾期内容','review')+'</div>'+
 '<div class="sectionHead"><h2>用途探索</h2>'+btn('查看全部','browse','','ghost')+'</div>'+groupRows(db().groups.slice(0,4))+
 '<p class="readerNote">Your English. Your Trail.</p>'};
-function dialogue(x){
-if(Array.isArray(x.dialogue)&&x.dialogue.length&&x.dialogue.every(v=>Array.isArray(v)&&typeof v[0]==='string'))return x.dialogue;
-let group=db().groups.find(g=>(x.categories||[]).some(c=>c===g.id||g.children.some(v=>v.id===c)));
-let scene=SCENES[group?.id]||SCENES['g-story'];
-if(!x.example)return [['Have you come across this expression?','你见过这个表达吗？'],['Which one?','哪个？'],['“'+x.word+'”.','“'+x.word+'”。'],['I see.','明白了。']];
-return [scene[0],scene[1],[x.example,x.translation||'暂无整句翻译。'],scene[2]]
+function sourceLines(x){
+return typeof x.example==='string'&&x.example.trim()?x.example.split(/\r?\n/):[]
 }
-function targetMarkup(line,x){
-let term=x.word.replace(/[.!?]$/,'').replace(/^be /i,'').replace(/^have /i,'').replace(/^give someone a /i,'').trim();
-let at=line.toLowerCase().indexOf(term.toLowerCase());
-if(at<0||!term)return esc(line);
-return esc(line.slice(0,at))+'<button class="highlight" data-trail="explain">'+esc(line.slice(at,at+term.length))+'</button>'+esc(line.slice(at+term.length));
+function exampleSearchUrl(word){
+return 'https://tatoeba.org/en/sentences/search?from=eng&to=und&query='+encodeURIComponent(String(word||'').trim())
 }
+function targetMarkup(line){return esc(line)}
 scenePage=function(){
 if(!reading){openReader('new');return}
 let r=reading,x=getItem(r.ids[r.index]);
 if(!x){$('main').innerHTML=head(r.mode==='new'?'继续学习':'今日复习')+'<section class="panel"><h2>'+(r.ids.length?'本轮已结束':'暂时没有'+(r.mode==='new'?'待学习内容':'到期内容'))+'</h2><p class="muted">随时可以回来继续。</p><div class="actions"><button class="primary" data-trail="home">返回首页</button></div></section>';shell();return}
-let lines=dialogue(x),total=r.ids.length,done=r.done.size;
-$('main').innerHTML=head(r.mode==='new'?'继续学习':'今日复习',r.mode==='new'?'阅读或听对话，学完后自行确认。':'阅读或听对话后，选择你的记忆状态。')+
-'<section class="reader"><div class="readerInner"><div class="readerTop"><h2>自然英语对话</h2><div class="readerTools">'+(r.mode==='review'?'<button class="ghost" data-trail="list">查看清单</button>':'')+'<button class="secondary" data-trail="audio">'+(playing?'停止朗读':'▷ 朗读对话')+'</button><button class="ghost" data-trail="translate">'+(r.translation?'隐藏中文':'中文翻译')+'</button></div></div>'+
-'<div style="margin-top:15px">'+lines.map(([en,zh],i)=>'<div class="dialogueLine"><span class="speaker '+(i%2?'b':'')+'">'+(i%2?'B':'A')+'</span><div><p class="englishLine">'+targetMarkup(en,x)+'</p>'+(r.translation?'<p class="translation">'+esc(zh)+'</p>':'')+'</div></div>').join('')+'</div>'+
-'<div class="actions"><button class="ghost" data-trail="explain">查看目标表达解释</button></div></div>'+
-'<div class="readerFooter">'+(r.done.has(x.id)?'<p class="muted">这段已完成。</p>':r.mode==='new'?'<div class="feedback"><button class="primary" data-trail="complete">已学完这段</button></div>':'<p class="muted">这个表达还记得吗？</p><div class="feedback"><button class="primary" data-trail="remember">记得</button><button class="secondary" data-trail="fuzzy">有点模糊</button><button class="ghost" data-trail="forgot">不记得</button></div>')+
+let lines=sourceLines(x),total=r.ids.length,done=r.done.size;
+let translation=typeof x.translation==='string'?x.translation.trim():'';
+$('main').innerHTML=head(r.mode==='new'?'继续学习':'今日复习',r.mode==='new'?'阅读自己的原句，学完后自行确认。':'阅读学习内容后，选择你的记忆状态。')+
+'<section class="reader"><div class="readerInner"><div class="readerTop"><h2>原句学习</h2><div class="readerTools">'+
+(r.mode==='review'?'<button class="ghost" data-trail="list">查看清单</button>':'')+
+(lines.length?'<button class="secondary" data-trail="audio">'+(playing?'停止朗读':'▷ 朗读原句')+'</button><button class="ghost" data-trail="translate">'+(r.translation?'隐藏中文':'查看中文')+'</button>':'')+
+'</div></div><div class="sourceTerm"><strong>'+esc(x.word)+'</strong>'+(x.meaning?'<span>'+esc(x.meaning)+'</span>':'')+'</div>'+
+(lines.length?'<div class="sourceText">'+lines.map(line=>line.trim()?'<div class="dialogueLine sourceLine"><p class="englishLine">'+targetMarkup(line,x)+'</p></div>':'<div class="sourceSpacer" aria-hidden="true"></div>').join('')+'</div>'+
+(r.translation?'<div class="sourceTranslation"><h3>中文翻译</h3><p class="translation">'+esc(translation||'尚未填写中文翻译，可以编辑这条表达补充。')+'</p></div>':''):
+'<div class="notice">这条表达还没有原句。你可以补充原句或对话，也可以先学习这个单词或短语。</div>')+
+'<div class="actions"><button class="ghost" data-action="edit" data-id="'+esc(x.id)+'">编辑原句与含义</button>'+
+'<a class="textLink sourceLink" href="'+esc(exampleSearchUrl(x.word))+'" target="_blank" rel="noopener noreferrer">到 Tatoeba 查找更多例句 ↗</a></div>'+
+'<p class="readerNote">外部查找只发送目标单词或短语，搜索结果可能包含不同词义。</p></div>'+
+'<div class="readerFooter">'+(r.done.has(x.id)?'<p class="muted">这条已完成。</p>':r.mode==='new'?'<div class="feedback"><button class="primary" data-trail="complete">已学完</button></div>':'<p class="muted">这个表达还记得吗？</p><div class="feedback"><button class="primary" data-trail="remember">记得</button><button class="secondary" data-trail="fuzzy">有点模糊</button><button class="ghost" data-trail="forgot">不记得</button></div>')+
 '<div class="readerProgress"><span>浏览 '+(r.index+1)+' / '+total+'</span><div class="progressbar"><i style="width:'+100*(r.index+1)/total+'%"></i></div><span>完成 '+done+' / '+total+'</span></div>'+
 '<div class="readerNav"><button class="ghost" data-trail="prev" '+(r.index===0?'disabled':'')+'>← 上一个</button><button class="ghost" data-trail="next" '+(r.index===total-1?'disabled':'')+'>下一个 →</button></div>'+
 '<p class="readerNote">翻页会保存位置。只有确认学习或选择记忆反馈，才会更新复习计划。</p></div></section>';
@@ -303,9 +304,9 @@ function stopAudio(){audioGeneration++;playing=false;if('speechSynthesis' in win
 function playDialogue(){if(playing){stopAudio();scenePage();return}
 if(!reading)return;let x=getItem(reading.ids[reading.index]),v=preferred();
 if(!('speechSynthesis' in window)||!v){alert('请先在设置中选择可用的英语声音。');return}
-let lines=dialogue(x),gen=++audioGeneration;playing=true;scenePage();
+let lines=sourceLines(x).filter(line=>line.trim()),gen=++audioGeneration;playing=true;scenePage();
 function next(i){if(gen!==audioGeneration)return;if(i>=lines.length){playing=false;scenePage();return}
-let u=new SpeechSynthesisUtterance(lines[i][0]);u.voice=v;u.lang=v.lang;u.rate=Number(prefs.rate);
+let u=new SpeechSynthesisUtterance(lines[i]);u.voice=v;u.lang=v.lang;u.rate=Number(prefs.rate);
 u.onend=()=>next(i+1);u.onerror=()=>{if(gen===audioGeneration){playing=false;scenePage()}};speechSynthesis.speak(u)}
 next(0)}
 function explain(){if(!reading)return;let x=getItem(reading.ids[reading.index]);stopAudio();scenePage();
@@ -341,7 +342,7 @@ function streak(){let dates=new Set(Object.values(db().log).flatMap(r=>(r.histor
 function libraryOpen(tab='folders',folder=''){libraryTab=tab;db().libraryTab=tab;folderFilter=folder;tagFilter='';statusFilter='';libraryQuery='';save();go('groups')}
 home=function(){
 let n=pending('new').length,r=pending('review').length,last=db().tests.at(-1),folders=db().folders;
-$('main').innerHTML=head('今天的英语对话','Your English. Your Trail.',btn('＋ 录入内容','add'))+
+$('main').innerHTML=head('今天的英语原句','Your English. Your Trail.',btn('＋ 录入内容','add'))+
 '<div class="landscape" aria-label="加拿大班夫国家公园梦莲湖"><a class="photoCredit" href="https://commons.wikimedia.org/wiki/File:Moraine_Lake.jpg" target="_blank" rel="noopener">Moraine Lake · Mike Boehmer / CC BY 2.0</a></div>'+
 (db().items.length?'':'<section class="panel"><h2>建立自己的表达库</h2><p class="muted">先录入一个单词或短语，再选择使用场景。你可以随时修改预设场景。</p><button class="secondary" data-action="add">录入第一个表达</button></section>')+
 '<div class="journeyActions">'+trailAction('继续学习',n+' 条等待首次学习','new')+trailAction('今日复习',r+' 条到期或逾期','review')+'</div>'+
@@ -372,18 +373,23 @@ function createFolder(onDone){
 let name=prompt('新收藏夹名称');if(!name?.trim())return;name=name.trim();if(db().folders.some(f=>f.name===name)){alert('已有同名收藏夹。');return}
 let f={id:'f'+uid(),name};db().folders.push(f);save();if(onDone)onDone(f);else libraryOpen('folders')
 }
+function multilineField(label,id,value='',placeholder=''){
+return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><textarea id="'+id+'" rows="4" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea></div>'
+}
 editItem=function(id='',prefill={}){
 let x=getItem(id)||{word:'',meaning:'',example:'',translation:'',categories:[],date:day(),folder:folderFilter||db().folders[0].id};x={...x,...prefill};
 modal(id?'编辑表达':'录入内容',
 field('英文单词或短语','mWord',x.word)+field('中文含义（选填）','mMeaning',x.meaning||'','text',false)+
 '<div class="field"><label for="mFolder">来源收藏夹</label><div class="inlineField"><select id="mFolder">'+folderOptions(x.folder)+'</select><button type="button" class="ghost" id="addFolderInline">＋</button></div></div>'+
-'<details class="fold"><summary>原句、翻译与用途（选填）</summary><div>'+
-field('原句或例句','mExample',x.example||'','text',false)+field('中文翻译','mTranslation',x.translation||'','text',false)+
+multilineField('原句或对话（选填）','mExample',x.example||'','粘贴原句，或按行输入完整对话')+
+multilineField('中文翻译（选填）','mTranslation',x.translation||'','可填写整句或整段对话的中文翻译')+
+'<p class="muted">学习时将展示你输入的原文。没有原句也可以先收藏。</p>'+
+'<details class="fold"><summary>使用场景（选填）</summary><div>'+
 '<div class="field"><label>使用场景</label><details class="fold"><summary id="tagSummary">选择用途 ▾</summary><div><input id="tagSearch" placeholder="搜索用途"><div class="tagChoices">'+db().groups.map(g=>'<div class="tagGroup"><b>'+esc(g.name)+'</b>'+[g,...g.children].map(c=>'<label class="checkline" data-tag-name="'+esc(c.name)+'"><input type="checkbox" name="cat" value="'+esc(c.id)+'" '+(x.categories.includes(c.id)?'checked':'')+'>'+esc(c===g?'整个分类':c.name)+'</label>').join('')+'</div>').join('')+'</div></div></details></div>'+
 '<button type="button" id="suggestTags" class="secondary">本地推荐用途</button><p class="muted" id="suggestNote">有原句时可结合原句推荐，标签可自行调整。</p></div></details>',
 ()=>{let word=$('mWord').value.trim();if(!word)return false;
 let cats=[...document.querySelectorAll('input[name=cat]:checked')].map(c=>c.value);for(let g of db().groups)if(g.children.some(c=>cats.includes(c.id))&&!cats.includes(g.id))cats.push(g.id);
-let known=dictionary(word),seed=SEED.items.find(z=>z.word.toLowerCase()===word.toLowerCase()),example=$('mExample').value.trim()||known?.example||'',translation=$('mTranslation').value.trim()||(! $('mExample').value.trim()&&seed?seed.translation||'':'')||'';
+let known=dictionary(word),example=$('mExample').value.trim(),translation=$('mTranslation').value.trim();
 let v={word,meaning:$('mMeaning').value.trim()||known?.meaning||'',example,translation,folder:$('mFolder').value,categories:cats,date:x.date||day()};
 if(id){let old=getItem(id);if(old.word!==v.word||old.example!==v.example||old.translation!==v.translation)delete old.dialogue;Object.assign(old,v)}else db().items.push({...v,id:'u'+uid()});save();render();return true});
 $('addFolderInline').onclick=()=>createFolder(f=>{$('mFolder').innerHTML=folderOptions(f.id)});
@@ -438,11 +444,24 @@ render();return true},'加入收藏夹');
 $('lookupRun').onclick=()=>{let d=dictionary($('lookupTerm').value);$('lookupMeaning').value=d?.meaning||'';$('lookupResult').innerHTML='<p class="muted">'+(d?'已找到本地释义，可自行修改。':'本地词库未收录，请手动填写含义或先收藏。')+'</p>'};
 $('lookupResult').innerHTML='<p class="muted">'+(d?'本地词库释义，可结合原句修改。':'本地词库未收录，可以手动填写或稍后补充。')+'</p>';
 }
-const originalTargetMarkup=targetMarkup;
+function sourceTargetIndex(line,word){
+let term=String(word||'').trim().replace(/[.!?]+$/,'').replace(/[’‘]/g,"'").toLowerCase();
+if(!term)return null;
+let text=line.replace(/[’‘]/g,"'").toLowerCase(),start=0;
+const wordChar=c=>!!c&&/[a-z0-9_']/i.test(c);
+while(start<=text.length){
+let at=text.indexOf(term,start);if(at<0)return null;
+let left=at===0||!wordChar(text[at-1]),right=at+term.length===text.length||!wordChar(text[at+term.length]);
+if(left&&right)return {at,length:term.length};
+start=at+1
+}
+return null
+}
 targetMarkup=function(line,x){
-let term=x.word.replace(/[.!?]$/,'').replace(/^be /i,'').replace(/^have /i,'').trim(),at=line.toLowerCase().indexOf(term.toLowerCase());
 function words(t){return t.split(/([A-Za-z]+(?:['’\-][A-Za-z]+)*)/g).map(s=>/^[A-Za-z]/.test(s)?'<button class="lookupWord" data-lookup="'+esc(s)+'">'+esc(s)+'</button>':esc(s)).join('')}
-return at<0||!term?words(line):words(line.slice(0,at))+'<button class="highlight" data-trail="explain">'+esc(line.slice(at,at+term.length))+'</button>'+words(line.slice(at+term.length))
+let hit=sourceTargetIndex(line,x.word);
+if(!hit)return words(line);
+return words(line.slice(0,hit.at))+'<button class="highlight" data-trail="explain">'+esc(line.slice(hit.at,hit.at+hit.length))+'</button>'+words(line.slice(hit.at+hit.length))
 };
 const previousScene=scenePage;
 scenePage=function(){previousScene();let tools=$('main').querySelector('.readerTools');if(tools){let b=document.createElement('button');b.className='ghost';b.dataset.feature='phrase';b.textContent='收藏片段';tools.appendChild(b)}};
@@ -707,12 +726,15 @@ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.voice=prefer
 }
 explain=function(){
 if(!reading)return;let x=getItem(reading.ids[reading.index]);stopAudio();scenePage();
-let line=selectedLine||x.example||x.word;
-modal('表达解释','<div class="panel"><h3>'+esc(x.word)+'</h3><p>'+esc(x.meaning||'暂无中文含义')+'</p><p class="englishLine">'+esc(line)+'</p><div class="actions"><button type="button" class="secondary" id="sayTerm">'+(/\s/.test(x.word)?'朗读短语':'朗读单词')+'</button><button type="button" class="ghost" id="sayLine">朗读整句</button></div></div>',()=>true,'关闭');
-$('sayTerm').onclick=()=>speakText(x.word);$('sayLine').onclick=()=>speakText(line)
+let line=(selectedLine&&String(x.example||'').includes(selectedLine)?selectedLine:'')||x.example||'';
+modal('表达解释','<div class="panel"><h3>'+esc(x.word)+'</h3><p>'+esc(x.meaning||'暂无中文含义')+'</p>'+
+(line?'<p class="englishLine sourceTranslation">'+esc(line)+'</p>':'')+
+'<div class="actions"><button type="button" class="secondary" id="sayTerm">'+(/\s/.test(x.word)?'朗读短语':'朗读单词')+'</button>'+
+(line?'<button type="button" class="ghost" id="sayLine">朗读原句</button>':'')+'</div></div>',()=>true,'关闭');
+$('sayTerm').onclick=()=>speakText(x.word);if($('sayLine'))$('sayLine').onclick=()=>speakText(line)
 };
 document.addEventListener('click',e=>{
-let h=e.target.closest('.highlight');if(h)selectedLine=h.closest('.dialogueLine')?.querySelector('.englishLine')?.textContent||'';
+let h=e.target.closest('.highlight');if(h)selectedLine=h.closest('.dialogueLine')?.querySelector('.englishLine')?.textContent||'';else if(e.target.closest('[data-trail=explain]'))selectedLine='';
 let b=e.target.closest('[data-polish]');if(!b)return;
 let a=b.dataset.polish,id=b.dataset.id;
 if(a==='delete')deleteExpression(id);

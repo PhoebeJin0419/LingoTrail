@@ -17,29 +17,31 @@ $('main').innerHTML=head('今天的英语对话','用自己的节奏，在真实
 '<div class="journeyActions">'+trailAction('继续学习',n+' 条内容等待首次学习','new')+trailAction('今日复习',r+' 条到期或逾期内容','review')+'</div>'+
 '<div class="sectionHead"><h2>用途探索</h2>'+btn('查看全部','browse','','ghost')+'</div>'+groupRows(db().groups.slice(0,4))+
 '<p class="readerNote">Your English. Your Trail.</p>'};
-function dialogue(x){
-if(Array.isArray(x.dialogue)&&x.dialogue.length&&x.dialogue.every(v=>Array.isArray(v)&&typeof v[0]==='string'))return x.dialogue;
-let group=db().groups.find(g=>(x.categories||[]).some(c=>c===g.id||g.children.some(v=>v.id===c)));
-let scene=SCENES[group?.id]||SCENES['g-story'];
-if(!x.example)return [['Have you come across this expression?','你见过这个表达吗？'],['Which one?','哪个？'],['“'+x.word+'”.','“'+x.word+'”。'],['I see.','明白了。']];
-return [scene[0],scene[1],[x.example,x.translation||'暂无整句翻译。'],scene[2]]
+function sourceLines(x){
+return typeof x.example==='string'&&x.example.trim()?x.example.split(/\r?\n/):[]
 }
-function targetMarkup(line,x){
-let term=x.word.replace(/[.!?]$/,'').replace(/^be /i,'').replace(/^have /i,'').replace(/^give someone a /i,'').trim();
-let at=line.toLowerCase().indexOf(term.toLowerCase());
-if(at<0||!term)return esc(line);
-return esc(line.slice(0,at))+'<button class="highlight" data-trail="explain">'+esc(line.slice(at,at+term.length))+'</button>'+esc(line.slice(at+term.length));
+function exampleSearchUrl(word){
+return 'https://tatoeba.org/en/sentences/search?from=eng&to=und&query='+encodeURIComponent(String(word||'').trim())
 }
+function targetMarkup(line){return esc(line)}
 scenePage=function(){
 if(!reading){openReader('new');return}
 let r=reading,x=getItem(r.ids[r.index]);
 if(!x){$('main').innerHTML=head(r.mode==='new'?'继续学习':'今日复习')+'<section class="panel"><h2>'+(r.ids.length?'本轮已结束':'暂时没有'+(r.mode==='new'?'待学习内容':'到期内容'))+'</h2><p class="muted">随时可以回来继续。</p><div class="actions"><button class="primary" data-trail="home">返回首页</button></div></section>';shell();return}
-let lines=dialogue(x),total=r.ids.length,done=r.done.size;
-$('main').innerHTML=head(r.mode==='new'?'继续学习':'今日复习',r.mode==='new'?'阅读或听对话，学完后自行确认。':'阅读或听对话后，选择你的记忆状态。')+
-'<section class="reader"><div class="readerInner"><div class="readerTop"><h2>自然英语对话</h2><div class="readerTools">'+(r.mode==='review'?'<button class="ghost" data-trail="list">查看清单</button>':'')+'<button class="secondary" data-trail="audio">'+(playing?'停止朗读':'▷ 朗读对话')+'</button><button class="ghost" data-trail="translate">'+(r.translation?'隐藏中文':'中文翻译')+'</button></div></div>'+
-'<div style="margin-top:15px">'+lines.map(([en,zh],i)=>'<div class="dialogueLine"><span class="speaker '+(i%2?'b':'')+'">'+(i%2?'B':'A')+'</span><div><p class="englishLine">'+targetMarkup(en,x)+'</p>'+(r.translation?'<p class="translation">'+esc(zh)+'</p>':'')+'</div></div>').join('')+'</div>'+
-'<div class="actions"><button class="ghost" data-trail="explain">查看目标表达解释</button></div></div>'+
-'<div class="readerFooter">'+(r.done.has(x.id)?'<p class="muted">这段已完成。</p>':r.mode==='new'?'<div class="feedback"><button class="primary" data-trail="complete">已学完这段</button></div>':'<p class="muted">这个表达还记得吗？</p><div class="feedback"><button class="primary" data-trail="remember">记得</button><button class="secondary" data-trail="fuzzy">有点模糊</button><button class="ghost" data-trail="forgot">不记得</button></div>')+
+let lines=sourceLines(x),total=r.ids.length,done=r.done.size;
+let translation=typeof x.translation==='string'?x.translation.trim():'';
+$('main').innerHTML=head(r.mode==='new'?'继续学习':'今日复习',r.mode==='new'?'阅读自己的原句，学完后自行确认。':'阅读学习内容后，选择你的记忆状态。')+
+'<section class="reader"><div class="readerInner"><div class="readerTop"><h2>原句学习</h2><div class="readerTools">'+
+(r.mode==='review'?'<button class="ghost" data-trail="list">查看清单</button>':'')+
+(lines.length?'<button class="secondary" data-trail="audio">'+(playing?'停止朗读':'▷ 朗读原句')+'</button><button class="ghost" data-trail="translate">'+(r.translation?'隐藏中文':'查看中文')+'</button>':'')+
+'</div></div><div class="sourceTerm"><strong>'+esc(x.word)+'</strong>'+(x.meaning?'<span>'+esc(x.meaning)+'</span>':'')+'</div>'+
+(lines.length?'<div class="sourceText">'+lines.map(line=>line.trim()?'<div class="dialogueLine sourceLine"><p class="englishLine">'+targetMarkup(line,x)+'</p></div>':'<div class="sourceSpacer" aria-hidden="true"></div>').join('')+'</div>'+
+(r.translation?'<div class="sourceTranslation"><h3>中文翻译</h3><p class="translation">'+esc(translation||'尚未填写中文翻译，可以编辑这条表达补充。')+'</p></div>':''):
+'<div class="notice">这条表达还没有原句。你可以补充原句或对话，也可以先学习这个单词或短语。</div>')+
+'<div class="actions"><button class="ghost" data-action="edit" data-id="'+esc(x.id)+'">编辑原句与含义</button>'+
+'<a class="textLink sourceLink" href="'+esc(exampleSearchUrl(x.word))+'" target="_blank" rel="noopener noreferrer">到 Tatoeba 查找更多例句 ↗</a></div>'+
+'<p class="readerNote">外部查找只发送目标单词或短语，搜索结果可能包含不同词义。</p></div>'+
+'<div class="readerFooter">'+(r.done.has(x.id)?'<p class="muted">这条已完成。</p>':r.mode==='new'?'<div class="feedback"><button class="primary" data-trail="complete">已学完</button></div>':'<p class="muted">这个表达还记得吗？</p><div class="feedback"><button class="primary" data-trail="remember">记得</button><button class="secondary" data-trail="fuzzy">有点模糊</button><button class="ghost" data-trail="forgot">不记得</button></div>')+
 '<div class="readerProgress"><span>浏览 '+(r.index+1)+' / '+total+'</span><div class="progressbar"><i style="width:'+100*(r.index+1)/total+'%"></i></div><span>完成 '+done+' / '+total+'</span></div>'+
 '<div class="readerNav"><button class="ghost" data-trail="prev" '+(r.index===0?'disabled':'')+'>← 上一个</button><button class="ghost" data-trail="next" '+(r.index===total-1?'disabled':'')+'>下一个 →</button></div>'+
 '<p class="readerNote">翻页会保存位置。只有确认学习或选择记忆反馈，才会更新复习计划。</p></div></section>';
@@ -60,9 +62,9 @@ function stopAudio(){audioGeneration++;playing=false;if('speechSynthesis' in win
 function playDialogue(){if(playing){stopAudio();scenePage();return}
 if(!reading)return;let x=getItem(reading.ids[reading.index]),v=preferred();
 if(!('speechSynthesis' in window)||!v){alert('请先在设置中选择可用的英语声音。');return}
-let lines=dialogue(x),gen=++audioGeneration;playing=true;scenePage();
+let lines=sourceLines(x).filter(line=>line.trim()),gen=++audioGeneration;playing=true;scenePage();
 function next(i){if(gen!==audioGeneration)return;if(i>=lines.length){playing=false;scenePage();return}
-let u=new SpeechSynthesisUtterance(lines[i][0]);u.voice=v;u.lang=v.lang;u.rate=Number(prefs.rate);
+let u=new SpeechSynthesisUtterance(lines[i]);u.voice=v;u.lang=v.lang;u.rate=Number(prefs.rate);
 u.onend=()=>next(i+1);u.onerror=()=>{if(gen===audioGeneration){playing=false;scenePage()}};speechSynthesis.speak(u)}
 next(0)}
 function explain(){if(!reading)return;let x=getItem(reading.ids[reading.index]);stopAudio();scenePage();
