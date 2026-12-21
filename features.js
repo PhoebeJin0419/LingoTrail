@@ -118,34 +118,363 @@ render();return true},'加入收藏夹');
 $('lookupRun').onclick=()=>{let d=dictionary($('lookupTerm').value);$('lookupMeaning').value=d?.meaning||'';$('lookupResult').innerHTML='<p class="muted">'+(d?'已找到本地释义，可自行修改。':'本地词库未收录，请手动填写含义或先收藏。')+'</p>'};
 $('lookupResult').innerHTML='<p class="muted">'+(d?'本地词库释义，可结合原句修改。':'本地词库未收录，可以手动填写或稍后补充。')+'</p>';
 }
-const irregularVerbs={
-be:['am','is','are','was','were','been','being'],begin:['began','begun','beginning'],break:['broke','broken'],bring:['brought'],build:['built'],buy:['bought'],catch:['caught'],choose:['chose','chosen'],come:['came'],do:['does','did','done'],draw:['drew','drawn'],drink:['drank','drunk'],drive:['drove','driven'],eat:['ate','eaten'],fall:['fell','fallen'],feel:['felt'],find:['found'],fly:['flew','flown'],forget:['forgot','forgotten'],get:['got','gotten'],give:['gave','given'],go:['goes','went','gone'],grow:['grew','grown'],have:['has','had','having'],hear:['heard'],hide:['hid','hidden'],hit:['hit','hitting'],hold:['held'],keep:['kept'],know:['knew','known'],leave:['left'],lose:['lost'],make:['made'],meet:['met'],pay:['paid'],put:['put','putting'],read:['read'],ride:['rode','ridden'],ring:['rang','rung'],rise:['rose','risen'],run:['ran','running'],say:['said'],see:['saw','seen'],sell:['sold'],send:['sent'],set:['set','setting'],show:['showed','shown'],sing:['sang','sung'],sit:['sat','sitting'],speak:['spoke','spoken'],spend:['spent'],stand:['stood'],swim:['swam','swum','swimming'],take:['took','taken'],teach:['taught'],tell:['told'],think:['thought'],throw:['threw','thrown'],understand:['understood'],wake:['woke','woken'],wear:['wore','worn'],win:['won','winning'],write:['wrote','written']
-};
+// Base, past and participle forms. Variants are separated by |.
+const irregularRows=`abide:abode|abided:abode|abided
+alight:alighted|alit:alighted|alit
+arise:arose:arisen
+awake:awoke|awaked:awoken|awaked
+babysit:babysat:babysat
+backbite:backbit:backbitten
+backslide:backslid:backslid|backslidden
+be:was|were:been
+bear:bore:borne|born
+beat:beat:beaten|beat
+become:became:become
+befall:befell:befallen
+beget:begot|begat:begotten|begot
+begin:began:begun
+behold:beheld:beheld
+bend:bent:bent
+bereave:bereaved|bereft:bereaved|bereft
+beseech:besought|beseeched:besought|beseeched
+beset:beset:beset
+bet:bet|betted:bet|betted
+bid:bid|bade:bid|bidden
+bind:bound:bound
+bite:bit:bitten
+bleed:bled:bled
+bless:blessed|blest:blessed|blest
+blow:blew:blown
+break:broke:broken
+breastfeed:breastfed:breastfed
+breed:bred:bred
+bring:brought:brought
+broadcast:broadcast|broadcasted:broadcast|broadcasted
+build:built:built
+burn:burned|burnt:burned|burnt
+burst:burst:burst
+bust:bust|busted:bust|busted
+buy:bought:bought
+cast:cast:cast
+catch:caught:caught
+chide:chid|chided:chidden|chided
+choose:chose:chosen
+cling:clung:clung
+clothe:clothed|clad:clothed|clad
+come:came:come
+cost:cost|costed:cost|costed
+creep:crept:crept
+crossbreed:crossbred:crossbred
+cut:cut:cut
+daydream:daydreamed|daydreamt:daydreamed|daydreamt
+deal:dealt:dealt
+dig:dug:dug
+disprove:disproved:disproved|disproven
+dive:dived|dove:dived
+do:did:done
+draw:drew:drawn
+dream:dreamed|dreamt:dreamed|dreamt
+drink:drank:drunk
+drive:drove:driven
+dwell:dwelt|dwelled:dwelt|dwelled
+eat:ate:eaten
+fall:fell:fallen
+feed:fed:fed
+feel:felt:felt
+fight:fought:fought
+find:found:found
+fit:fit|fitted:fit|fitted
+flee:fled:fled
+fling:flung:flung
+fly:flew:flown
+forbear:forbore:forborne
+forbid:forbade|forbad:forbidden
+forecast:forecast|forecasted:forecast|forecasted
+foresee:foresaw:foreseen
+foretell:foretold:foretold
+forget:forgot:forgotten|forgot
+forgive:forgave:forgiven
+forgo:forwent:forgone
+forsake:forsook:forsaken
+forswear:forswore:forsworn
+freeze:froze:frozen
+frostbite:frostbit:frostbitten
+get:got:got|gotten
+ghostwrite:ghostwrote:ghostwritten
+gild:gilded|gilt:gilded|gilt
+give:gave:given
+go:went:gone
+grind:ground:ground
+grow:grew:grown
+handstand:handstood:handstood
+handwrite:handwrote:handwritten
+hang:hung|hanged:hung|hanged
+have:had:had
+hear:heard:heard
+hew:hewed:hewn|hewed
+hide:hid:hidden
+hit:hit:hit
+hold:held:held
+housebreak:housebroke:housebroken
+hurt:hurt:hurt
+inlay:inlaid:inlaid
+input:input|inputted:input|inputted
+interbreed:interbred:interbred
+interweave:interwove|interweaved:interwoven|interweaved
+keep:kept:kept
+kneel:knelt|kneeled:knelt|kneeled
+knit:knit|knitted:knit|knitted
+know:knew:known
+lay:laid:laid
+lead:led:led
+lean:leaned|leant:leaned|leant
+leap:leaped|leapt:leaped|leapt
+learn:learned|learnt:learned|learnt
+leave:left:left
+lend:lent:lent
+let:let:let
+lie:lay:lain
+light:lit|lighted:lit|lighted
+lose:lost:lost
+make:made:made
+mean:meant:meant
+meet:met:met
+miscast:miscast:miscast
+misdeal:misdealt:misdealt
+misdo:misdid:misdone
+misgive:misgave:misgiven
+mishear:misheard:misheard
+mislay:mislaid:mislaid
+mislead:misled:misled
+misread:misread:misread
+misspell:misspelled|misspelt:misspelled|misspelt
+mistake:mistook:mistaken
+misunderstand:misunderstood:misunderstood
+mow:mowed:mown|mowed
+offset:offset:offset
+outbid:outbid:outbid
+outdo:outdid:outdone
+outdraw:outdrew:outdrawn
+outfight:outfought:outfought
+outfly:outflew:outflown
+outgrow:outgrew:outgrown
+outlay:outlaid:outlaid
+outrun:outran:outrun
+outsell:outsold:outsold
+outshine:outshone|outshined:outshone|outshined
+outshoot:outshot:outshot
+outthink:outthought:outthought
+outwear:outwore:outworn
+overbuild:overbuilt:overbuilt
+overcome:overcame:overcome
+overdo:overdid:overdone
+overdraw:overdrew:overdrawn
+overeat:overate:overeaten
+overfeed:overfed:overfed
+overfly:overflew:overflown
+overhang:overhung:overhung
+overhear:overheard:overheard
+overlay:overlaid:overlaid
+overlie:overlay:overlain
+overpay:overpaid:overpaid
+override:overrode:overridden
+overrun:overran:overrun
+oversee:oversaw:overseen
+oversell:oversold:oversold
+overshoot:overshot:overshot
+oversleep:overslept:overslept
+overspend:overspent:overspent
+overtake:overtook:overtaken
+overthrow:overthrew:overthrown
+pay:paid:paid
+plead:pleaded|pled:pleaded|pled
+proofread:proofread:proofread
+prove:proved:proved|proven
+put:put:put
+quit:quit|quitted:quit|quitted
+read:read:read
+rebind:rebound:rebound
+rebuild:rebuilt:rebuilt
+recast:recast:recast
+recut:recut:recut
+redo:redid:redone
+refit:refit|refitted:refit|refitted
+regrow:regrew:regrown
+rehang:rehung:rehung
+rehear:reheard:reheard
+relearn:relearned|relearnt:relearned|relearnt
+relight:relit|relighted:relit|relighted
+remake:remade:remade
+remit:remitted:remitted
+repay:repaid:repaid
+reread:reread:reread
+resell:resold:resold
+resend:resent:resent
+reset:reset:reset
+retake:retook:retaken
+retell:retold:retold
+rethink:rethought:rethought
+rewake:rewoke:rewoken
+rewind:rewound:rewound
+rewrite:rewrote:rewritten
+rid:rid|ridded:rid|ridded
+ride:rode:ridden
+ring:rang:rung
+rise:rose:risen
+run:ran:run
+saw:sawed:sawn|sawed
+say:said:said
+see:saw:seen
+seek:sought:sought
+sell:sold:sold
+send:sent:sent
+set:set:set
+sew:sewed:sewn|sewed
+shake:shook:shaken
+shave:shaved:shaven|shaved
+shear:sheared:sheared|shorn
+shed:shed:shed
+shine:shone|shined:shone|shined
+shoe:shod|shoed:shod|shoed
+shoot:shot:shot
+show:showed:shown|showed
+shrink:shrank|shrunk:shrunk|shrunken
+shut:shut:shut
+sightsee:sightsaw:sightseen
+sing:sang:sung
+sink:sank|sunk:sunk|sunken
+sit:sat:sat
+slay:slew:slain
+sleep:slept:slept
+slide:slid:slid
+sling:slung:slung
+slink:slunk:slunk
+slit:slit:slit
+smell:smelled|smelt:smelled|smelt
+sneak:sneaked|snuck:sneaked|snuck
+sow:sowed:sown|sowed
+speak:spoke:spoken
+speed:sped|speeded:sped|speeded
+speedread:speedread:speedread
+spell:spelled|spelt:spelled|spelt
+spend:spent:spent
+spill:spilled|spilt:spilled|spilt
+spin:spun:spun
+spit:spat|spit:spat|spit
+split:split:split
+spoil:spoiled|spoilt:spoiled|spoilt
+spoonfeed:spoonfed:spoonfed
+spread:spread:spread
+spring:sprang|sprung:sprung
+stand:stood:stood
+steal:stole:stolen
+stick:stuck:stuck
+sting:stung:stung
+stink:stank|stunk:stunk
+strew:strewed:strewn|strewed
+stride:strode:stridden
+strike:struck:struck|stricken
+string:strung:strung
+strive:strove|strived:striven|strived
+swear:swore:sworn
+sweat:sweat|sweated:sweat|sweated
+sweep:swept:swept
+swell:swelled:swollen|swelled
+swim:swam:swum
+swing:swung:swung
+take:took:taken
+teach:taught:taught
+tear:tore:torn
+tell:told:told
+think:thought:thought
+thrive:thrived|throve:thrived|thriven
+throw:threw:thrown
+thrust:thrust:thrust
+tread:trod:trodden|trod
+typeset:typeset:typeset
+unbend:unbent:unbent
+unbind:unbound:unbound
+underbid:underbid:underbid
+underdraw:underdrew:underdrawn
+underfeed:underfed:underfed
+undergo:underwent:undergone
+underlie:underlay:underlain
+underpay:underpaid:underpaid
+undersell:undersold:undersold
+understand:understood:understood
+undertake:undertook:undertaken
+underwrite:underwrote:underwritten
+undo:undid:undone
+unfreeze:unfroze:unfrozen
+unlearn:unlearned|unlearnt:unlearned|unlearnt
+unmake:unmade:unmade
+unwind:unwound:unwound
+uphold:upheld:upheld
+upset:upset:upset
+wake:woke|waked:woken|waked
+wear:wore:worn
+weave:wove|weaved:woven|weaved
+wed:wed|wedded:wed|wedded
+weep:wept:wept
+wet:wet|wetted:wet|wetted
+win:won:won
+wind:wound:wound
+withdraw:withdrew:withdrawn
+withhold:withheld:withheld
+withstand:withstood:withstood
+wring:wrung:wrung
+write:wrote:written`;
+const irregularVerbs=Object.fromEntries(irregularRows.split('\n').map(row=>{
+let [base,past,participle]=row.split(':');
+return [base,[...new Set([...past.split('|'),...participle.split('|')])]]
+}));
+Object.assign(irregularVerbs,{
+be:[...irregularVerbs.be,'am','is','are','being'],
+have:[...irregularVerbs.have,'has','having'],
+do:[...irregularVerbs.do,'does','doing'],
+go:[...irregularVerbs.go,'goes','going'],
+lie:[...irregularVerbs.lie,'lied']
+});
+function thirdPerson(base){
+let special={be:'is',have:'has',do:'does',go:'goes',quiz:'quizzes'};
+if(special[base])return special[base];
+if(/[^aeiou]y$/.test(base))return base.slice(0,-1)+'ies';
+return /(?:s|sh|ch|x|z|o)$/.test(base)?base+'es':base+'s'
+}
 function regularForms(base){
 let consonantY=/[^aeiou]y$/.test(base),endsE=/e$/.test(base),double=/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(base)&&base.length<=5;
 let doubled=double?base+base.at(-1):base;
-return [consonantY?base.slice(0,-1)+'ies':/(s|sh|ch|x|z|o)$/.test(base)?base+'es':base+'s',
+return [thirdPerson(base),
 consonantY?base.slice(0,-1)+'ied':endsE?base+'d':doubled+'ed',
 /ie$/.test(base)?base.slice(0,-2)+'ying':/[^e]e$/.test(base)&&!/ee$/.test(base)?base.slice(0,-1)+'ing':doubled+'ing']
 }
 function verbForms(w){
-let forms=new Set([w]),base=w,irregular=false;
-for(let [root,variants] of Object.entries(irregularVerbs))if(root===w||variants.includes(w)){base=root;irregular=true;variants.forEach(v=>forms.add(v));break}
-if(!irregular&&w.length>4){
-// Recover common regular base forms when the saved expression is already inflected.
+let forms=new Set([w]);
+let roots=Object.entries(irregularVerbs).filter(([root,variants])=>root===w||variants.includes(w));
+if(roots.length){
+for(let [root,variants] of roots){
+forms.add(root);variants.forEach(v=>forms.add(v));
+if(root!=='be'){
+let ingOverrides={begin:'beginning',beget:'begetting',forget:'forgetting',forbid:'forbidding',babysit:'babysitting',input:'inputting',offset:'offsetting',overrun:'overrunning',outrun:'outrunning',upset:'upsetting',reset:'resetting',recut:'recutting',refit:'refitting',typeset:'typesetting',sightsee:'sightseeing',speedread:'speedreading'};
+forms.add(thirdPerson(root));forms.add(ingOverrides[root]||regularForms(root)[2])
+}
+}
+return forms
+}
+let base=w;
+if(w.length>4){
 let candidates=[];
 if(/ies$/.test(w))candidates.push(w.slice(0,-3)+'y');
+if(w==='quizzes')candidates.push('quiz');
+if(/(?:ch|sh|ss|x|z|o)es$/.test(w))candidates.push(w.slice(0,-2));
 if(/ing$/.test(w)){let stem=w.slice(0,-3);candidates.push(stem.replace(/(.)\1$/,'$1'),stem,stem+'e')}
 if(/ed$/.test(w)){let stem=w.slice(0,-2);candidates.push(stem.replace(/(.)\1$/,'$1'),stem,stem+'e')}
 if(/s$/.test(w))candidates.push(w.slice(0,-1),w.slice(0,-2));
 base=candidates.find(c=>c.length>=2&&regularForms(c).includes(w))||w
 }
-forms.add(base);
-if(irregular){let special={be:['am','is','are','being'],have:['has','having'],go:['goes','going'],do:['does','doing']};(special[base]||[regularForms(base)[0],regularForms(base)[2]]).forEach(v=>forms.add(v))}
-else regularForms(base).forEach(v=>forms.add(v));
-return forms
+forms.add(base);regularForms(base).forEach(v=>forms.add(v));return forms
 }
-sourceTargetIndex=function(line,word){
+function sourceTargetIndex(line,word){
 let term=String(word||'').trim().replace(/[.!?]+$/,'').replace(/[’‘]/g,"'"),text=String(line||'').replace(/[’‘]/g,"'");
 if(!term)return null;
 const escapePattern=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -166,7 +495,7 @@ let hit=find(patterns.join('\\s+'));if(hit)return hit;
 if(parts.length>=2&&!parts.some(p=>quant[p]||poss.has(p))&&!/^(a|an|the|to|in|on|up|out|off|for|with|of|at|from|your|my)$/.test(parts[1]))
 return find(patterns[0]+'\\s+(?:some|a\\s+few|a\\s+little|a\\s+lot\\s+of)\\s+'+patterns.slice(1).join('\\s+'));
 return null
-};
+}
 targetMarkup=function(line,x){
 function words(t){return t.split(/([A-Za-z]+(?:['’\-][A-Za-z]+)*)/g).map(s=>/^[A-Za-z]/.test(s)?'<button class="lookupWord" data-lookup="'+esc(s)+'">'+esc(s)+'</button>':esc(s)).join('')}
 let hit=sourceTargetIndex(line,x.word);
