@@ -23,3 +23,5 @@ body{background:var(--paper)}.sidebar{width:244px;background:#fff;color:var(--in
 .sourceSpacer{height:12px}
 .sourceTranslation{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}
 .sourceLink{align-self:center}
+
+.chartPoint{cursor:pointer;outline:none}.chartPoint:hover .chartDot,.chartPoint:focus .chartDot,.chartPoint.selected .chartDot{fill:#20574d;stroke:#83c6bb;stroke-width:4}.chartDetail{font-weight:650;color:var(--forest);margin:8px 0}.chartHint{font-size:13px}

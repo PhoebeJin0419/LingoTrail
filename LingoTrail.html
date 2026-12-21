@@ -24,6 +24,8 @@ body{background:var(--paper)}.sidebar{width:244px;background:#fff;color:var(--in
 .sourceSpacer{height:12px}
 .sourceTranslation{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}
 .sourceLink{align-self:center}
+
+.chartPoint{cursor:pointer;outline:none}.chartPoint:hover .chartDot,.chartPoint:focus .chartDot,.chartPoint.selected .chartDot{fill:#20574d;stroke:#83c6bb;stroke-width:4}.chartDetail{font-weight:650;color:var(--forest);margin:8px 0}.chartHint{font-size:13px}
 </style></head>
 <body><div class="shell"><aside class="sidebar"><div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M3 25L14 10l7 9 5-7 11 14M10 25l5-7 5 7M18 37c-5-7 12-7 5-13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>LingoTrail</strong><small>Your English. Your Trail.</small></div></div><nav id="navigation" aria-label="主导航"><button data-go="home" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg>首页</button><button data-go="learn" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8 M8 12h5"/></svg>继续学习</button><button data-go="review" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2 5 M4 6v6h6 M12 7v5l4 2"/></svg>今日复习</button><button data-go="groups" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z M3 6V4h7l2 2h8v3"/></svg>我的表达库</button><button data-go="progress" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5 M4 20h17 M8 16v-4 M13 16V8 M18 16V4"/></svg>学习成长</button><button data-go="settings" class="" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 4 4-1 2 3-3 3 3 3-2 3-4-1-2 4-2-4-4 1-2-3 3-3-3-3 2-3 4 1z"/><circle cx="12" cy="12" r="3"/></svg>设置</button></nav><div class="space"><p id="saveStatus" class="saveStatus" role="status">● 本地学习空间</p><small>个人学习空间</small><div class="spaceIdentity"><span id="spaceName">我的学习空间</span><button id="renameSpace" class="iconButton" title="修改名称" aria-label="修改学习空间名称">✎</button></div></div></aside>
 <main id="main"><noscript><p class="notice">请用浏览器打开文件并启用 JavaScript，才能使用学习功能。</p></noscript><div class="pageHead"><div><h1>今天的英语原句</h1><p class="sub">Your English. Your Trail.</p></div><button class="primary" data-action="add" data-id="">＋ 录入内容</button></div><div class="landscape" aria-label="加拿大班夫国家公园梦莲湖"><a class="photoCredit" href="https://commons.wikimedia.org/wiki/File:Moraine_Lake.jpg" target="_blank" rel="noopener">Moraine Lake · Mike Boehmer / CC BY 2.0</a></div><section class="panel"><h2>建立自己的表达库</h2><p class="muted">先录入一个单词或短语，再选择使用场景。你可以随时修改预设场景。</p><button class="secondary" data-action="add">录入第一个表达</button></section><div class="journeyActions"><button class="journeyAction" data-trail="new"><span><strong>继续学习</strong><small>0 条等待首次学习</small></span><span class="arrow" aria-hidden="true">→</span></button><button class="journeyAction" data-trail="review"><span><strong>今日复习</strong><small>0 条到期或逾期</small></span><span class="arrow" aria-hidden="true">→</span></button></div><div class="sectionHead"><h2>我的学习概览</h2><button class="ghost" data-action="growth" data-id="">学习成长</button></div><div class="metrics overview"><div class="metric"><span>已学习表达</span><b>0</b></div><div class="metric"><span>阅读词汇量粗估</span><b style="font-size:23px">尚未测评</b><button class="textLink" data-feature="test">开始测评</button></div><div class="metric"><span>连续学习</span><b>0 天</b></div></div><div class="sectionHead"><h2>我的收藏夹</h2><button class="ghost" data-action="folderNew" data-id="">＋ 新建收藏夹</button></div><div class="folderList"><button class="folderRow" data-feature="folderOpen" data-id="default"><span><strong>我的收藏夹</strong><small>已学习 0 / 0 条</small></span><span class="progressbar"><i style="width:0%"></i></span><span>→</span></button></div><p class="readerNote">照片来自加拿大班夫国家公园。学习和收藏记录保存在当前浏览器。</p><noscript>请在浏览器中启用 JavaScript。</noscript></main></div>
@@ -444,24 +446,55 @@ render();return true},'加入收藏夹');
 $('lookupRun').onclick=()=>{let d=dictionary($('lookupTerm').value);$('lookupMeaning').value=d?.meaning||'';$('lookupResult').innerHTML='<p class="muted">'+(d?'已找到本地释义，可自行修改。':'本地词库未收录，请手动填写含义或先收藏。')+'</p>'};
 $('lookupResult').innerHTML='<p class="muted">'+(d?'本地词库释义，可结合原句修改。':'本地词库未收录，可以手动填写或稍后补充。')+'</p>';
 }
-function sourceTargetIndex(line,word){
-let term=String(word||'').trim().replace(/[.!?]+$/,'').replace(/[’‘]/g,"'");
-let text=String(line||'').replace(/[’‘]/g,"'");
+const irregularVerbs={
+be:['am','is','are','was','were','been','being'],begin:['began','begun','beginning'],break:['broke','broken'],bring:['brought'],build:['built'],buy:['bought'],catch:['caught'],choose:['chose','chosen'],come:['came'],do:['does','did','done'],draw:['drew','drawn'],drink:['drank','drunk'],drive:['drove','driven'],eat:['ate','eaten'],fall:['fell','fallen'],feel:['felt'],find:['found'],fly:['flew','flown'],forget:['forgot','forgotten'],get:['got','gotten'],give:['gave','given'],go:['goes','went','gone'],grow:['grew','grown'],have:['has','had','having'],hear:['heard'],hide:['hid','hidden'],hit:['hit','hitting'],hold:['held'],keep:['kept'],know:['knew','known'],leave:['left'],lose:['lost'],make:['made'],meet:['met'],pay:['paid'],put:['put','putting'],read:['read'],ride:['rode','ridden'],ring:['rang','rung'],rise:['rose','risen'],run:['ran','running'],say:['said'],see:['saw','seen'],sell:['sold'],send:['sent'],set:['set','setting'],show:['showed','shown'],sing:['sang','sung'],sit:['sat','sitting'],speak:['spoke','spoken'],spend:['spent'],stand:['stood'],swim:['swam','swum','swimming'],take:['took','taken'],teach:['taught'],tell:['told'],think:['thought'],throw:['threw','thrown'],understand:['understood'],wake:['woke','woken'],wear:['wore','worn'],win:['won','winning'],write:['wrote','written']
+};
+function regularForms(base){
+let consonantY=/[^aeiou]y$/.test(base),endsE=/e$/.test(base),double=/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(base)&&base.length<=5;
+let doubled=double?base+base.at(-1):base;
+return [consonantY?base.slice(0,-1)+'ies':/(s|sh|ch|x|z|o)$/.test(base)?base+'es':base+'s',
+consonantY?base.slice(0,-1)+'ied':endsE?base+'d':doubled+'ed',
+/ie$/.test(base)?base.slice(0,-2)+'ying':/[^e]e$/.test(base)&&!/ee$/.test(base)?base.slice(0,-1)+'ing':doubled+'ing']
+}
+function verbForms(w){
+let forms=new Set([w]),base=w,irregular=false;
+for(let [root,variants] of Object.entries(irregularVerbs))if(root===w||variants.includes(w)){base=root;irregular=true;variants.forEach(v=>forms.add(v));break}
+if(!irregular&&w.length>4){
+// Recover common regular base forms when the saved expression is already inflected.
+let candidates=[];
+if(/ies$/.test(w))candidates.push(w.slice(0,-3)+'y');
+if(/ing$/.test(w)){let stem=w.slice(0,-3);candidates.push(stem.replace(/(.)\1$/,'$1'),stem,stem+'e')}
+if(/ed$/.test(w)){let stem=w.slice(0,-2);candidates.push(stem.replace(/(.)\1$/,'$1'),stem,stem+'e')}
+if(/s$/.test(w))candidates.push(w.slice(0,-1),w.slice(0,-2));
+base=candidates.find(c=>c.length>=2&&regularForms(c).includes(w))||w
+}
+forms.add(base);
+if(irregular){let special={be:['am','is','are','being'],have:['has','having'],go:['goes','going'],do:['does','doing']};(special[base]||[regularForms(base)[0],regularForms(base)[2]]).forEach(v=>forms.add(v))}
+else regularForms(base).forEach(v=>forms.add(v));
+return forms
+}
+sourceTargetIndex=function(line,word){
+let term=String(word||'').trim().replace(/[.!?]+$/,'').replace(/[’‘]/g,"'"),text=String(line||'').replace(/[’‘]/g,"'");
 if(!term)return null;
 const escapePattern=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const find=pattern=>{
-let re=new RegExp("(^|[^a-z0-9_'])("+pattern+")(?=$|[^a-z0-9_'])","i");
-let match=re.exec(text);
-return match?{at:match.index+match[1].length,length:match[2].length}:null
+const find=pattern=>{let m=new RegExp("(^|[^a-z0-9_'])("+pattern+")(?=$|[^a-z0-9_'])","i").exec(text);return m?{at:m.index+m[1].length,length:m[2].length}:null};
+let exact=find(escapePattern(term).replace(/\s+/g,'\\s+'));if(exact)return exact;
+let parts=term.toLowerCase().split(/\s+/),poss=new Set(['my','your','his','her','its','our','their',"one's","someone's","somebody's","sb's","sth's","something's"]);
+const quant={some:'(?:some|any|many|much|several|few|little|a\\s+few|a\\s+little|a\\s+lot\\s+of|lots\\s+of)',many:'(?:many|some|several|few|a\\s+few|a\\s+lot\\s+of|lots\\s+of)',much:'(?:much|some|little|a\\s+little|a\\s+lot\\s+of|lots\\s+of)'};
+if(parts.length===1&&(poss.has(parts[0])||quant[parts[0]]))return null;
+let patterns=parts.map((p,i)=>{
+if(poss.has(p))return "(?:my|your|his|her|its|our|their|one's|someone's|somebody's|sb's|sth's|something's)";
+if(quant[p]&&i<parts.length-1)return quant[p];
+// Treat the first word, or the word after 'to', as the likely verb.
+if((i===0||(i===1&&parts[0]==='to'))&&/^[a-z]+$/.test(p))return '(?:'+[...verbForms(p)].map(escapePattern).join('|')+')';
+return escapePattern(p)
+});
+let hit=find(patterns.join('\\s+'));if(hit)return hit;
+// An optional quantity can appear after a verb in phrases such as “take time”.
+if(parts.length>=2&&!parts.some(p=>quant[p]||poss.has(p))&&!/^(a|an|the|to|in|on|up|out|off|for|with|of|at|from|your|my)$/.test(parts[1]))
+return find(patterns[0]+'\\s+(?:some|a\\s+few|a\\s+little|a\\s+lot\\s+of)\\s+'+patterns.slice(1).join('\\s+'));
+return null
 };
-let exact=find(escapePattern(term).replace(/\s+/g,'\\s+'));
-if(exact)return exact;
-let parts=term.split(/\s+/),possessives=new Set(['my','your','his','her','its','our','their',"one's","someone's","somebody's","sb's","sth's","something's"]);
-// Only vary possessives inside a phrase with at least two fixed words.
-if(parts.length<3||parts.filter(p=>!possessives.has(p.toLowerCase())).length<2)return null;
-if(!parts.some(p=>possessives.has(p.toLowerCase())))return null;
-return find(parts.map(p=>possessives.has(p.toLowerCase())?'(?:my|your|his|her|its|our|their|one\\x27s|someone\\x27s|somebody\\x27s|sb\\x27s|sth\\x27s|something\\x27s)':escapePattern(p)).join('\\s+'))
-}
 targetMarkup=function(line,x){
 function words(t){return t.split(/([A-Za-z]+(?:['’\-][A-Za-z]+)*)/g).map(s=>/^[A-Za-z]/.test(s)?'<button class="lookupWord" data-lookup="'+esc(s)+'">'+esc(s)+'</button>':esc(s)).join('')}
 let hit=sourceTargetIndex(line,x.word);
@@ -469,7 +502,6 @@ if(!hit)return words(line);
 return words(line.slice(0,hit.at))+'<button class="highlight" data-trail="explain">'+esc(line.slice(hit.at,hit.at+hit.length))+'</button>'+words(line.slice(hit.at+hit.length))
 };
 const previousScene=scenePage;
-scenePage=function(){previousScene();let tools=$('main').querySelector('.readerTools');if(tools){let b=document.createElement('button');b.className='ghost';b.dataset.feature='phrase';b.textContent='收藏片段';tools.appendChild(b)}};
 function contactEmail(){return document.querySelector('meta[name="lingotrail-contact"]')?.content||localStorage.getItem('lingotrail-contact')||''}
 function googleVoices(){return 'speechSynthesis' in window?speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)&&/google/i.test(v.name)):[]}
 preferred=function(){let vs=googleVoices();return vs.find(v=>v.name===prefs.voice)||vs.find(v=>/US/i.test(v.lang))||vs[0]};
@@ -506,35 +538,91 @@ if(a==='phrase'){let s=window.getSelection()?.toString().trim()||'',x=reading&&g
 });
 function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function bandBank(){return BANDS.map((end,i)=>LEXICON.filter(w=>w.rank>(i?BANDS[i-1]:0)&&w.rank<=end))}
+const assessmentLength=24;
+function nextAdaptiveQuestion(d){
+let banks=bandBank(),used=new Set(d.questions.map(q=>q.word)),counts=BANDS.map((_,i)=>d.questions.filter(q=>q.band===i).length);
+let available=banks.map((b,i)=>({band:i,words:b.filter(w=>!used.has(w.word))})).filter(b=>b.words.length);
+if(!available.length)return false;
+// Periodic probes cover less-sampled levels; other questions follow the learner's answers.
+let target=d.level??1;
+available.sort((a,b)=>d.questions.length>0&&d.questions.length%5===0
+?counts[a.band]-counts[b.band]||Math.abs(a.band-target)-Math.abs(b.band-target)
+:Math.abs(a.band-target)-Math.abs(b.band-target));
+let {band,words}=available[0];
+for(let w of shuffle(words)){
+let options=[w.meaning],pool=shuffle([...banks[band],...LEXICON]);
+for(let z of pool)if(z.word!==w.word&&!options.includes(z.meaning)){options.push(z.meaning);if(options.length===4)break}
+if(options.length===4){d.questions.push({word:w.word,band,correct:w.meaning,options:shuffle(options)});return true}
+}
+return false
+}
 function newAssessment(){
-let banks=bandBank(),qs=[];banks.forEach((bank,band)=>{for(let w of shuffle(bank).slice(0,4)){
-let distract=shuffle(bank.filter(z=>z.word!==w.word&&z.meaning!==w.meaning));let options=[w],used=new Set([w.meaning]);
-for(let z of distract)if(!used.has(z.meaning)){options.push(z);used.add(z.meaning);if(options.length===4)break}
-if(options.length===4)qs.push({word:w.word,band,correct:w.meaning,options:shuffle(options).map(z=>z.meaning)})}});
-db().testDraft={questions:shuffle(qs),answers:[],index:0};save();assessmentPage()
+let d={version:2,questions:[],answers:[],index:0,level:1,streak:0};db().testDraft=d;
+nextAdaptiveQuestion(d);save();assessmentPage()
 }
 function assessmentPage(){
 shell();let d=db().testDraft;
 if(!d){$('main').innerHTML=head('阅读词汇量测评','免费本地探索性测评。')+
-'<section class="panel"><h2>开始前</h2><p>从六个词频范围抽取 24 个词，选择最接近的中文含义。遇到不认识的词可以直接跳过。</p><p class="muted">词库经过人工筛选，结果只用于观察大致趋势。覆盖范围限于参考词频前一万词形，不代表完整词汇量或听说能力。</p><div class="actions"><button class="primary" data-feature="testStart">开始测评</button><button class="ghost" data-feature="growth">返回学习成长</button></div></section>';return}
+'<section class="panel"><h2>开始前</h2><p>约 24 题。题目会根据你的回答调整难度，遇到不认识的词可以跳过。</p><p class="muted">词库经过人工筛选，覆盖参考词频前一万词形中的一小部分。结果仅供粗略参考，无法测量完整词汇量或听说能力。</p><div class="actions"><button class="primary" data-feature="testStart">开始测评</button><button class="ghost" data-feature="growth">返回学习成长</button></div></section>';return}
 let q=d.questions[d.index];if(!q){finishAssessment();return}
+let total=d.version===2?assessmentLength:d.questions.length;
 $('main').innerHTML=head('阅读词汇量测评','可以随时退出，下次继续。',btn('暂时退出','growth','','ghost'))+
-'<section class="panel testPanel"><div class="readerProgress"><span>第 '+(d.index+1)+' / '+d.questions.length+' 题</span><div class="progressbar"><i style="width:'+100*d.index/d.questions.length+'%"></i></div></div>'+
+'<section class="panel testPanel"><div class="readerProgress"><span>第 '+(d.index+1)+' / '+total+' 题</span><div class="progressbar"><i style="width:'+100*d.index/total+'%"></i></div></div>'+
 '<h2 class="testWord">'+esc(q.word)+'</h2><p class="muted">选择最接近的意思。</p><div class="answerOptions">'+q.options.map((o,i)=>'<button class="ghost" data-feature="testAnswer" data-id="'+i+'">'+esc(o)+'</button>').join('')+
 '<button class="secondary" data-feature="testAnswer" data-id="-1">不认识 / 跳过</button></div></section>';
 }
-function answerAssessment(i){let d=db().testDraft,q=d?.questions[d.index];if(!q)return;d.answers.push(i<0?0:q.options[i]===q.correct?1:-1);d.index++;save();if(d.index>=d.questions.length)finishAssessment();else assessmentPage()}
-function finishAssessment(){let d=db().testDraft;if(!d)return;let totals=BANDS.map((end,i)=>{let q=d.questions.map((v,n)=>({...v,a:d.answers[n]})).filter(v=>v.band===i),score=q.reduce((s,v)=>s+(v.a===1?1:v.a===-1?-1/3:0),0);return Math.max(0,Math.min(1,score/(q.length||1)))*(end-(i?BANDS[i-1]:0))});
-let estimate=totals.reduce((a,b)=>a+b,0),lo=Math.max(0,Math.floor((estimate-2000)/1000)*1000),hi=Math.min(10000,Math.ceil((estimate+2000)/1000)*1000);
-db().tests.push({date:day(),range:lo.toLocaleString('en-US')+'–'+hi.toLocaleString('en-US'),correct:d.answers.filter(a=>a===1).length,total:d.questions.length,estimate:Math.round(estimate),method:'curated-v1'});delete db().testDraft;save();go('progress')}
+function answerAssessment(i){
+let d=db().testDraft,q=d?.questions[d.index];if(!q||!Number.isInteger(i)||i< -1||i>=q.options.length)return;
+let score=i<0?0:q.options[i]===q.correct?1:-1;d.answers.push(score);d.index++;
+if(d.version===2){
+d.streak=score===1?(d.streak||0)+1:0;
+d.level=score===1?Math.min(BANDS.length-1,q.band+(d.streak>=2?1:0)):Math.max(0,q.band-1);
+if(d.streak>=2)d.streak=0;
+if(d.index>=assessmentLength||!nextAdaptiveQuestion(d)){finishAssessment();return}
+}else if(d.index>=d.questions.length){finishAssessment();return}
+save();assessmentPage()
+}
+function finishAssessment(){
+let d=db().testDraft;if(!d)return;
+let rates=BANDS.map((_,i)=>{let a=d.questions.map((q,n)=>q.band===i?d.answers[n]:null).filter(v=>v!==null);return a.length?Math.max(0,Math.min(1,a.reduce((s,v)=>s+(v===1?1:v===-1?-1/3:0),0)/a.length)):null});
+let estimate=0;
+for(let i=0;i<BANDS.length;i++){
+let rate=rates[i];
+if(rate===null){let lower=rates.slice(0,i).reverse().find(v=>v!==null),upper=rates.slice(i+1).find(v=>v!==null);rate=lower!==undefined&&upper!==undefined?(lower+upper)/2:lower??upper??0}
+estimate+=rate*(BANDS[i]-(i?BANDS[i-1]:0))
+}
+let lo=Math.max(0,Math.floor((estimate-2500)/1000)*1000),hi=Math.min(10000,Math.ceil((estimate+2500)/1000)*1000);
+db().tests.push({date:day(),range:lo.toLocaleString('en-US')+'–'+hi.toLocaleString('en-US'),correct:d.answers.filter(a=>a===1).length,total:d.answers.length,estimate:Math.round(estimate),method:d.version===2?'adaptive-v2':'curated-v1'});
+delete db().testDraft;save();go('progress')
+}
 const previousGo=go;
 go=function(v,g='',c=''){if(v==='assessment'){stopAudio();reading=null;view='assessment';assessmentPage();window.scrollTo(0,0);return}previousGo(v,g,c)};
 function growthChart(){
-let logs=Object.values(db().log).filter(r=>r.first),dates=logs.map(r=>r.first).sort(),now=day(),startDate=new Date();startDate.setDate(startDate.getDate()-(growthRange==='all'?0:Number(growthRange)-1));
-let startDay=growthRange==='all'?(dates[0]||now):day(startDate),days=[];let d=new Date(startDay+'T12:00:00');while(day(d)<=now&&days.length<10000){days.push(day(d));d.setDate(d.getDate()+1)}
-if(!days.length)days=[now];let values=days.map(t=>dates.filter(x=>x<=t).length),max=Math.max(1,...values),points=values.map((v,i)=>[42+(days.length===1?0:i/(days.length-1))*670,160-v/max*130]),line=points.map(p=>p.join(',')).join(' ');
-return '<svg class="growthChart" viewBox="0 0 740 195" role="img" aria-label="累计完成首次学习的表达数量曲线"><path d="M42 30V160H712" fill="none" stroke="#b6c9cd"/><path d="M42 95H712 M42 30H712" fill="none" stroke="#e0eaeb" stroke-dasharray="4 5"/><text x="6" y="164">0</text><text x="6" y="34">'+max+'</text><polyline points="'+line+'" fill="none" stroke="#347f91" stroke-width="3" stroke-linejoin="round"/>'+points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#347f91"/>').join('')+'<text x="42" y="185">'+days[0].slice(5)+'</text><text x="712" y="185" text-anchor="end">'+now.slice(5)+'</text></svg>'
+let dates=Object.values(db().log).filter(r=>r.first).map(r=>r.first).sort(),now=day(),startDate=new Date();
+startDate.setDate(startDate.getDate()-(growthRange==='all'?0:Number(growthRange)-1));
+let startDay=growthRange==='all'?(dates[0]||now):day(startDate),days=[],d=new Date(startDay+'T12:00:00');
+while(day(d)<=now&&days.length<10000){days.push(day(d));d.setDate(d.getDate()+1)}
+if(!days.length)days=[now];
+// Limit the number of interactive points for very long histories.
+if(days.length>120){let original=days;days=Array.from({length:120},(_,i)=>original[Math.round(i*(original.length-1)/119)])}
+let values=days.map(t=>dates.filter(x=>x<=t).length),max=Math.max(1,...values);
+let points=values.map((v,i)=>[42+(days.length===1?0.5:i/(days.length-1))*670,160-v/max*130]);
+let line=points.map(p=>p.join(',')).join(' '),last=days.length-1;
+let label=i=>days[i]+' · 累计学习 '+values[i]+' 条';
+return '<svg class="growthChart" viewBox="0 0 740 195" role="group" aria-label="累计完成首次学习的表达数量曲线"><path d="M42 30V160H712" fill="none" stroke="#b6c9cd"/><path d="M42 95H712 M42 30H712" fill="none" stroke="#e0eaeb" stroke-dasharray="4 5"/><text x="6" y="164">0</text><text x="6" y="34">'+max+'</text><polyline points="'+line+'" fill="none" stroke="#347f91" stroke-width="3" stroke-linejoin="round"/>'+
+points.map(([x,y],i)=>'<g class="chartPoint" tabindex="0" role="button" aria-label="'+label(i)+'" data-chart-label="'+label(i)+'"><title>'+label(i)+'</title><circle cx="'+x+'" cy="'+y+'" r="8" fill="transparent"/><circle class="chartDot" cx="'+x+'" cy="'+y+'" r="4" fill="#347f91"/></g>').join('')+
+'<text x="42" y="185">'+days[0].slice(5)+'</text><text x="712" y="185" text-anchor="end">'+now.slice(5)+'</text></svg>'+
+'<p id="chartDetail" class="chartDetail" aria-live="polite">'+label(last)+'</p><p class="muted chartHint">悬停或点击曲线上的点查看日期与累计数量。</p>'
 }
+function showChartPoint(e){
+let point=e.target.closest('[data-chart-label]'),detail=$('chartDetail');
+if(!point||!detail)return;detail.textContent=point.dataset.chartLabel;
+document.querySelectorAll('.chartPoint.selected').forEach(p=>p.classList.remove('selected'));point.classList.add('selected')
+}
+document.addEventListener('pointerover',showChartPoint);
+document.addEventListener('focusin',showChartPoint);
+document.addEventListener('click',showChartPoint);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-chart-label]')){e.preventDefault();showChartPoint(e)}});
 progressPage=function(){let items=db().items,learned=items.filter(first).length,reviewCount=Object.values(db().log).reduce((a,r)=>a+(r.history||[]).filter((h,i)=>i>0).length,0),last=db().tests.at(-1);
 $('main').innerHTML=head('学习成长','查看实际学习记录和阅读词汇量粗估。')+
 '<div class="metrics"><div class="metric"><span>已学习表达</span><b>'+learned+'</b></div><div class="metric"><span>复习次数</span><b>'+reviewCount+'</b></div><div class="metric"><span>待复习</span><b>'+items.filter(due).length+'</b></div></div>'+
@@ -645,8 +733,6 @@ if(a==='sceneBack'){sceneGroup='';sceneChild='';groupsPage()}
 if(a==='sceneChild'){sceneChild=id;groupsPage()}
 if(a==='clearFilters'){resetLibraryFilters();groupsPage()}
 });
-const sceneBeforeRefine=scenePage;
-scenePage=function(){sceneBeforeRefine();let tools=$('main').querySelector('.readerTools');if(tools){let b=document.createElement('button');b.className='ghost';b.dataset.feature='lookup';b.textContent='本地查词';tools.appendChild(b)}};
 
 </script><script>
 'use strict';

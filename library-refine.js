@@ -91,5 +91,3 @@ if(a==='sceneBack'){sceneGroup='';sceneChild='';groupsPage()}
 if(a==='sceneChild'){sceneChild=id;groupsPage()}
 if(a==='clearFilters'){resetLibraryFilters();groupsPage()}
 });
-const sceneBeforeRefine=scenePage;
-scenePage=function(){sceneBeforeRefine();let tools=$('main').querySelector('.readerTools');if(tools){let b=document.createElement('button');b.className='ghost';b.dataset.feature='lookup';b.textContent='本地查词';tools.appendChild(b)}};
