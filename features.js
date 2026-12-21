@@ -441,23 +441,44 @@ if(special[base])return special[base];
 if(/[^aeiou]y$/.test(base))return base.slice(0,-1)+'ies';
 return /(?:s|sh|ch|x|z|o)$/.test(base)?base+'es':base+'s'
 }
+function ingForms(base){
+// Common spelling exceptions and regional variants.
+let special={
+be:['being'],die:['dying'],lie:['lying'],tie:['tying'],vie:['vying'],
+dye:['dyeing'],singe:['singeing'],tinge:['tinging','tingeing'],eye:['eyeing','eying'],age:['aging','ageing'],
+queue:['queuing','queueing'],argue:['arguing'],canoe:['canoeing'],hoe:['hoeing'],shoe:['shoeing'],
+arc:['arcing'],sync:['syncing'],zinc:['zincing'],quiz:['quizzing'],
+begin:['beginning'],forget:['forgetting'],forbid:['forbidding'],babysit:['babysitting'],
+input:['inputting'],offset:['offsetting'],overrun:['overrunning'],outrun:['outrunning'],upset:['upsetting'],
+reset:['resetting'],recut:['recutting'],refit:['refitting'],typeset:['typesetting'],
+admit:['admitting'],commit:['committing'],compel:['compelling'],control:['controlling'],defer:['deferring'],
+equip:['equipping'],format:['formatting'],occur:['occurring'],omit:['omitting'],permit:['permitting'],
+prefer:['preferring'],refer:['referring'],regret:['regretting'],submit:['submitting'],transfer:['transferring'],
+quit:['quitting'],equip:['equipping'],
+travel:['traveling','travelling'],cancel:['canceling','cancelling'],label:['labeling','labelling'],
+model:['modeling','modelling'],channel:['channeling','channelling'],fuel:['fueling','fuelling'],
+worship:['worshiping','worshipping'],focus:['focusing','focussing']
+};
+if(special[base])return special[base];
+if(/ie$/.test(base))return [base.slice(0,-2)+'ying'];
+if(/c$/.test(base))return [base+'king'];
+if(/e$/.test(base)&&!/(?:ee|oe|ye)$/.test(base))return [base.slice(0,-1)+'ing'];
+let double=/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(base)&&base.length<=5;
+return [base+(double?base.at(-1):'')+'ing']
+}
 function regularForms(base){
 let consonantY=/[^aeiou]y$/.test(base),endsE=/e$/.test(base),double=/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(base)&&base.length<=5;
 let doubled=double?base+base.at(-1):base;
 return [thirdPerson(base),
-consonantY?base.slice(0,-1)+'ied':endsE?base+'d':doubled+'ed',
-/ie$/.test(base)?base.slice(0,-2)+'ying':/[^e]e$/.test(base)&&!/ee$/.test(base)?base.slice(0,-1)+'ing':doubled+'ing']
+base==='quiz'?'quizzed':/c$/.test(base)?base+'ked':consonantY?base.slice(0,-1)+'ied':endsE?base+'d':doubled+'ed',
+...ingForms(base)]
 }
 function verbForms(w){
 let forms=new Set([w]);
 let roots=Object.entries(irregularVerbs).filter(([root,variants])=>root===w||variants.includes(w));
 if(roots.length){
 for(let [root,variants] of roots){
-forms.add(root);variants.forEach(v=>forms.add(v));
-if(root!=='be'){
-let ingOverrides={begin:'beginning',beget:'begetting',forget:'forgetting',forbid:'forbidding',babysit:'babysitting',input:'inputting',offset:'offsetting',overrun:'overrunning',outrun:'outrunning',upset:'upsetting',reset:'resetting',recut:'recutting',refit:'refitting',typeset:'typesetting',sightsee:'sightseeing',speedread:'speedreading'};
-forms.add(thirdPerson(root));forms.add(ingOverrides[root]||regularForms(root)[2])
-}
+forms.add(root);variants.forEach(v=>forms.add(v));forms.add(thirdPerson(root));ingForms(root).forEach(v=>forms.add(v))
 }
 return forms
 }
@@ -467,12 +488,40 @@ let candidates=[];
 if(/ies$/.test(w))candidates.push(w.slice(0,-3)+'y');
 if(w==='quizzes')candidates.push('quiz');
 if(/(?:ch|sh|ss|x|z|o)es$/.test(w))candidates.push(w.slice(0,-2));
-if(/ing$/.test(w)){let stem=w.slice(0,-3);candidates.push(stem.replace(/(.)\1$/,'$1'),stem,stem+'e')}
+if(/ing$/.test(w)){
+let stem=w.slice(0,-3);
+let ieBases={dying:'die',lying:'lie',tying:'tie',vying:'vie'};
+if(ieBases[w])candidates.push(ieBases[w]);
+if(/ck$/.test(stem))candidates.push(stem.slice(0,-1));
+candidates.push(stem.replace(/(.)\1$/,'$1'),stem,stem+'e');
+if(/y$/.test(stem))candidates.push(stem.slice(0,-1)+'ie')
+}
 if(/ed$/.test(w)){let stem=w.slice(0,-2);candidates.push(stem.replace(/(.)\1$/,'$1'),stem,stem+'e')}
 if(/s$/.test(w))candidates.push(w.slice(0,-1),w.slice(0,-2));
 base=candidates.find(c=>c.length>=2&&regularForms(c).includes(w))||w
 }
 forms.add(base);regularForms(base).forEach(v=>forms.add(v));return forms
+}
+const irregularNouns={
+'mother-in-law':['mothers-in-law'],'father-in-law':['fathers-in-law'],'sister-in-law':['sisters-in-law'],'brother-in-law':['brothers-in-law'],quiz:['quizzes'],
+child:['children'],person:['people','persons'],man:['men'],woman:['women'],mouse:['mice'],goose:['geese'],tooth:['teeth'],foot:['feet'],ox:['oxen'],louse:['lice'],
+policeman:['policemen'],policewoman:['policewomen'],fireman:['firemen'],chairman:['chairmen'],salesman:['salesmen'],businessman:['businessmen'],businesswoman:['businesswomen'],spokesman:['spokesmen'],gentleman:['gentlemen'],manservant:['menservants'],
+leaf:['leaves'],life:['lives'],wife:['wives'],knife:['knives'],wolf:['wolves'],shelf:['shelves'],half:['halves'],loaf:['loaves'],calf:['calves'],thief:['thieves'],self:['selves'],elf:['elves'],scarf:['scarves','scarfs'],hoof:['hooves','hoofs'],dwarf:['dwarfs','dwarves'],wharf:['wharves','wharfs'],
+potato:['potatoes'],tomato:['tomatoes'],hero:['heroes'],echo:['echoes'],veto:['vetoes'],piano:['pianos'],photo:['photos'],radio:['radios'],video:['videos'],zoo:['zoos'],
+analysis:['analyses'],basis:['bases'],crisis:['crises'],thesis:['theses'],diagnosis:['diagnoses'],axis:['axes'],oasis:['oases'],hypothesis:['hypotheses'],parenthesis:['parentheses'],synthesis:['syntheses'],emphasis:['emphases'],synopsis:['synopses'],
+criterion:['criteria'],phenomenon:['phenomena'],datum:['data'],medium:['media','mediums'],bacterium:['bacteria'],curriculum:['curricula','curriculums'],memorandum:['memoranda','memorandums'],alumnus:['alumni'],alumna:['alumnae'],syllabus:['syllabuses','syllabi'],cactus:['cacti','cactuses'],fungus:['fungi','funguses'],nucleus:['nuclei'],stimulus:['stimuli'],radius:['radii','radiuses'],focus:['foci','focuses'],formula:['formulas','formulae'],index:['indexes','indices'],appendix:['appendixes','appendices'],matrix:['matrices','matrixes'],vertex:['vertices'],vortex:['vortices','vortexes'],die:['dice'],penny:['pennies','pence'],
+sheep:['sheep'],deer:['deer'],fish:['fish','fishes'],aircraft:['aircraft'],species:['species'],series:['series'],means:['means'],offspring:['offspring'],salmon:['salmon'],trout:['trout'],moose:['moose'],bison:['bison'],swine:['swine'],spacecraft:['spacecraft']
+};
+function nounForms(w,regular=true){
+let out=new Set([w]),known=false;
+for(let [base,plurals] of Object.entries(irregularNouns)){
+if(base===w||plurals.includes(w)){known=true;out.add(base);plurals.forEach(p=>out.add(p))}
+}
+if(!known&&regular){
+let plural=/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':/(?:s|x|z|ch|sh)$/.test(w)?w+'es':w+'s';
+out.add(plural)
+}
+return out
 }
 function sourceTargetIndex(line,word){
 let term=String(word||'').trim().replace(/[.!?]+$/,'').replace(/[’‘]/g,"'"),text=String(line||'').replace(/[’‘]/g,"'");
@@ -480,19 +529,42 @@ if(!term)return null;
 const escapePattern=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const find=pattern=>{let m=new RegExp("(^|[^a-z0-9_'])("+pattern+")(?=$|[^a-z0-9_'])","i").exec(text);return m?{at:m.index+m[1].length,length:m[2].length}:null};
 let exact=find(escapePattern(term).replace(/\s+/g,'\\s+'));if(exact)return exact;
-let parts=term.toLowerCase().split(/\s+/),poss=new Set(['my','your','his','her','its','our','their',"one's","someone's","somebody's","sb's","sth's","something's"]);
+let parts=term.toLowerCase().split(/\s+/).map(p=>/^(?:sb|sth)\.$/.test(p)?p.slice(0,-1):p);
+let poss=new Set(['my','your','his','her','its','our','their',"one's","someone's","somebody's","sb's","sth's","something's"]);
+let placeholders=new Set(['something','someone','somebody','sb','sth']);
 const quant={some:'(?:some|any|many|much|several|few|little|a\\s+few|a\\s+little|a\\s+lot\\s+of|lots\\s+of)',many:'(?:many|some|several|few|a\\s+few|a\\s+lot\\s+of|lots\\s+of)',much:'(?:much|some|little|a\\s+little|a\\s+lot\\s+of|lots\\s+of)'};
-if(parts.length===1&&(poss.has(parts[0])||quant[parts[0]]))return null;
-let patterns=parts.map((p,i)=>{
+const alternatives=values=>'(?:'+[...new Set(values)].sort((a,b)=>b.length-a.length).map(escapePattern).join('|')+')';
+const token="[a-z]+(?:['-][a-z]+)*";
+// Fixed words on both sides delimit a replaceable name or noun phrase.
+const slot=token+'(?:\\s+'+token+'){0,7}?';
+if(parts.length===1&&(poss.has(parts[0])||placeholders.has(parts[0])||quant[parts[0]]))return null;
+const stopNouns=new Set(['a','an','the','to','of','in','on','up','out','off','for','with','at','from','back','normal','it','that','this','and','or','as','by','into','over','under','about','not','is','are','was','were']);
+function makePattern(p,i,pluralOnly=false){
+if(placeholders.has(p))return slot;
 if(poss.has(p))return "(?:my|your|his|her|its|our|their|one's|someone's|somebody's|sb's|sth's|something's)";
 if(quant[p]&&i<parts.length-1)return quant[p];
-// Treat the first word, or the word after 'to', as the likely verb.
-if((i===0||(i===1&&parts[0]==='to'))&&/^[a-z]+$/.test(p))return '(?:'+[...verbForms(p)].map(escapePattern).join('|')+')';
-return escapePattern(p)
-});
+if(pluralOnly)return alternatives([...nounForms(p)].filter(v=>v!==p));
+let forms=new Set([p]);
+if((i===0||(i===1&&parts[0]==='to'))&&/^[a-z]+$/.test(p)&&!stopNouns.has(p))verbForms(p).forEach(v=>forms.add(v));
+if(/^[a-z]+(?:-[a-z]+)*$/.test(p)&&!stopNouns.has(p)&&!poss.has(p)){
+// Known irregular nouns can occur inside a phrase; productive plurals are safest at its end.
+let known=Object.entries(irregularNouns).some(([b,vs])=>b===p||vs.includes(p));
+if(i===parts.length-1||known)nounForms(p,i===parts.length-1).forEach(v=>forms.add(v))
+}
+return alternatives(forms)
+}
+let patterns=parts.map((p,i)=>makePattern(p,i));
 let hit=find(patterns.join('\\s+'));if(hit)return hit;
-// An optional quantity can appear after a verb in phrases such as “take time”.
-if(parts.length>=2&&!parts.some(p=>quant[p]||poss.has(p))&&!/^(a|an|the|to|in|on|up|out|off|for|with|of|at|from|your|my)$/.test(parts[1]))
+// Drop a/an only when the final noun is plural, e.g. make a friend → makes friends.
+let article=parts.findIndex((p,i)=>i<parts.length-1&&(p==='a'||p==='an'));
+if(article>=0&&/^[a-z]+$/.test(parts.at(-1))&&!stopNouns.has(parts.at(-1))){
+let plurals=[...nounForms(parts.at(-1))].filter(v=>v!==parts.at(-1));
+if(plurals.length){
+let pluralPatterns=patterns.slice();pluralPatterns[pluralPatterns.length-1]=alternatives(plurals);pluralPatterns.splice(article,1);
+hit=find(pluralPatterns.join('\\s+'));if(hit)return hit
+}
+}
+if(parts.length>=2&&!parts.some(p=>quant[p]||poss.has(p)||placeholders.has(p))&&!/^(a|an|the|to|in|on|up|out|off|for|with|of|at|from|your|my)$/.test(parts[1]))
 return find(patterns[0]+'\\s+(?:some|a\\s+few|a\\s+little|a\\s+lot\\s+of)\\s+'+patterns.slice(1).join('\\s+'));
 return null
 }

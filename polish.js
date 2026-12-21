@@ -38,7 +38,11 @@ scenePage=function(){previousScenePage();if(libraryReturn&&reading){
 let main=$('main');main.innerHTML='<div class="actions"><button class="ghost" data-polish="back">← 返回表达库</button></div>'+main.innerHTML
 }};
 const previousCompleteTrail=completeTrail;
-completeTrail=function(rating){if(libraryReturn&&reading){let s=libraryReturn;previousCompleteTrail(rating);libraryReturn=s;returnToLibrary()}else previousCompleteTrail(rating)};
+completeTrail=function(rating){
+if(libraryReturn&&reading){let s=libraryReturn,id=reading.ids[reading.index];previousCompleteTrail(rating);
+if(!reading||reading.done.has(id)){libraryReturn=s;returnToLibrary()}
+}else previousCompleteTrail(rating)
+};
 const previousEditItem=editItem;
 editItem=function(id='',prefill={}){
 previousEditItem(id,prefill);
